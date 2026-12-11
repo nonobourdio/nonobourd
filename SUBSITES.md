@@ -37,7 +37,7 @@ The page is a normal standalone web page, so it can be made with any tool, or wr
 | Links | `#e5f5ff` |
 | Borders, lines | `#555` |
 | Body text | 18px, Calibri |
-| Big titles | Space Grotesk (a Google Font) |
+| Big titles | Excelorate (`/fonts/excelorate.otf`, fallback Space Grotesk) |
 
 ## Preview on your computer
 
