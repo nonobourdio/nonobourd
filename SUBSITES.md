@@ -16,8 +16,8 @@ The page is a normal standalone web page, so it can be made with any tool, or wr
 - **Never name it `index.html`.** That name is the frame itself, and it never shows in the tree. Rename the file: its links keep working.
 - **Nothing outside `public/` is published.** That is where `templates/` and this guide live.
 - **Put the file directly where you want it in the tree.** A folder that only contains your page shows up in the tree as well, so the name would appear twice. Keep the page in the folder and its assets folder next to it, for example `Portfolio/Ma page.html` and `Portfolio/Ma page_files/`.
-- **No PHP or any other server feature.** Neocities only serves files.
-- **Keep videos on YouTube, Vimeo or imgur**, as the rest of the site does. Neocities does not accept video files on a free account.
+- **No PHP or other server-side scripts in `public/`.** The site is served as static assets on Cloudflare Workers.
+- **Keep large videos on YouTube, Vimeo or imgur**, as the rest of the site does. Cloudflare Workers Static Assets has a 25 MB limit per file.
 - **Avoid heights based on the window**, such as `100vh`. The panel is sized to fit the page, not the other way around.
 - **Design for about 770 to 1100 px wide on a computer**, and make sure it still stacks on a phone. The panel is 60% of the window width at most. A page wider than the panel gets a horizontal scrollbar of its own.
 - **A page has no scrollbar inside the panel.** The panel is always exactly as tall as the page, including while its images arrive, and it follows when the window is resized.

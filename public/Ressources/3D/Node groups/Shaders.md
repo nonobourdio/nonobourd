@@ -7,6 +7,6 @@ Il y a d'autres outils inclus dans le toolset, comme des opérateurs de vecteurs
 
 **Pour s'en servir, il faut juste télécharger le .blend sur le repo Github et le lier à votre asset library Blender.**
 
-![b3dsdf_demo](https://raw.githubusercontent.com/nonobourdio/nonX2io/refs/heads/main/images/nodegroups/b3dsdf/stardemo.png)
+![b3dsdf_demo](images/nodegroups/b3dsdf/stardemo.png)
 
-![b3dsdf_nodes](https://raw.githubusercontent.com/nonobourdio/nonX2io/refs/heads/main/images/nodegroups/b3dsdf/nodes.png)
+![b3dsdf_nodes](images/nodegroups/b3dsdf/nodes.png)

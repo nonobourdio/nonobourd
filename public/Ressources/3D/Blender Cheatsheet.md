@@ -7,4 +7,4 @@
 
 # Node conversion Cheatsheet
 
-![nodecheatsheet](https://raw.githubusercontent.com/nonobourdio/nonX2io/refs/heads/main/images/Cheatsheet/vector_cheatsheet.PNG)
+![nodecheatsheet](images/Cheatsheet/vector_cheatsheet.PNG)

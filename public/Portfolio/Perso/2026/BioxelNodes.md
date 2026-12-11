@@ -4,8 +4,8 @@ C'est les rendus que je fais sur mon temps libre avec l'addon [Bioxel Nodes](htt
 
 # 1
 [gallery]
-![bioxel1](https://raw.githubusercontent.com/nonobourdio/nonX2io/refs/heads/main/images/Bioxel/bioxel1render.png)
-![bioxel1screenshot](https://raw.githubusercontent.com/nonobourdio/nonX2io/refs/heads/main/images/Bioxel/bioxel1screenshot.png)
+![bioxel1](images/Bioxel/bioxel1render.png)
+![bioxel1screenshot](images/Bioxel/bioxel1screenshot.png)
 [/gallery]
 
 Free project files : https://nonobourdio.gumroad.com/l/finwhale
@@ -22,34 +22,34 @@ Ensuite les retouches ont toutes été faites dans le compositor de Blender, auc
 Et les textures utilisées viennent toutes de [Textures Labs](https://texturelabs.org/)
 
 ---
-![schema](https://raw.githubusercontent.com/nonobourdio/nonX2io/refs/heads/main/images/Bioxel/schema.png)
+![schema](images/Bioxel/schema.png)
 [/split]
 
 # 2
 [gallery]
-![bioxel2](https://raw.githubusercontent.com/nonobourdio/nonX2io/refs/heads/main/images/Bioxel/bioxel2render.png)
-![bioxel2screenshot](https://raw.githubusercontent.com/nonobourdio/nonX2io/refs/heads/main/images/Bioxel/bioxel2screenshot.png)
+![bioxel2](images/Bioxel/bioxel2render.png)
+![bioxel2screenshot](images/Bioxel/bioxel2screenshot.png)
 [/gallery]
 
 # 3
 [gallery]
-![bioxel3compositing](https://raw.githubusercontent.com/nonobourdio/nonX2io/refs/heads/main/images/Bioxel/bioxel3compositing.png)
-![bioxel3screenshot](https://raw.githubusercontent.com/nonobourdio/nonX2io/refs/heads/main/images/Bioxel/bioxel3screenshot.png)
+![bioxel3compositing](images/Bioxel/bioxel3compositing.png)
+![bioxel3screenshot](images/Bioxel/bioxel3screenshot.png)
 [/gallery]
 
-![bioxel3render](https://raw.githubusercontent.com/nonobourdio/nonX2io/refs/heads/main/images/Bioxel/bioxel3render.png)
+![bioxel3render](images/Bioxel/bioxel3render.png)
 
 # 4
 [gallery]
-![bioxel4render](https://raw.githubusercontent.com/nonobourdio/nonX2io/refs/heads/main/images/Bioxel/bioxel4render.png)
-![bioxel4screenshot](https://raw.githubusercontent.com/nonobourdio/nonX2io/refs/heads/main/images/Bioxel/bioxel4screenshot.png)
+![bioxel4render](images/Bioxel/bioxel4render.png)
+![bioxel4screenshot](images/Bioxel/bioxel4screenshot.png)
 [/gallery]
 
 # 6
 (j'ai jamais fini le 5...)
 [gallery]
-![bioxel6render](https://raw.githubusercontent.com/nonobourdio/nonX2io/refs/heads/main/images/Bioxel/bioxel6render.png)
-![bioxel6screenshot](https://raw.githubusercontent.com/nonobourdio/nonX2io/refs/heads/main/images/Bioxel/bioxel6screenshot.png)
+![bioxel6render](images/Bioxel/bioxel6render.png)
+![bioxel6screenshot](images/Bioxel/bioxel6screenshot.png)
 [/gallery]
 
-![bioxel6compositing](https://raw.githubusercontent.com/nonobourdio/nonX2io/refs/heads/main/images/Bioxel/bioxel6compositing.png)
+![bioxel6compositing](images/Bioxel/bioxel6compositing.png)

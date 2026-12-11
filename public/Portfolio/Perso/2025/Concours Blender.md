@@ -1,5 +1,5 @@
 # Concours Blender Community, mai 2025 :
-![concours](https://raw.githubusercontent.com/nonobourdio/nonX2io/main/images/concours.webp)
+![concours](images/concours.webp)
 
 *Topic : "desert"*
 Concours mensuel sur le serveur Discord de [Blender Community](https://discord.com/invite/blender)

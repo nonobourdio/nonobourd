@@ -39,16 +39,26 @@ def git_mtime(path):
 
     Uses the last commit touching it (git mtimes are reproducible: a
     fresh CI clone resets filesystem mtimes, which would scramble a
-    purely mtime-based sort), with the filesystem mtime as fallback for
-    files that are not committed yet.
+    purely mtime-based sort), skipping housekeeping commits whose
+    subject contains '[skip-mtime]', with the filesystem mtime as
+    fallback for files that are not committed yet.
     """
     try:
         out = subprocess.run(
-            ['git', 'log', '-1', '--format=%ct', '--', path],
+            ['git', 'log', '--format=%ct%x00%s', '--', path],
             capture_output=True, text=True, check=True)
-        ts = out.stdout.strip()
-        if ts:
+        fallback_ts = None
+        for line in out.stdout.splitlines():
+            ts, _, subject = line.partition('\x00')
+            if not ts:
+                continue
+            if fallback_ts is None:
+                fallback_ts = int(ts)
+            if '[skip-mtime]' in subject:
+                continue
             return int(ts)
+        if fallback_ts is not None:
+            return fallback_ts
     except Exception:
         pass
     return int(os.path.getmtime(path))

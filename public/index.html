@@ -728,8 +728,8 @@
 
       // Folder holding the frame in the site. Links to the pages of the
       // site are compared with it, whatever address the frame was opened
-      // at: Neocities answers "index.html" at "/index" without the
-      // extension, and a folder of the site works too.
+      // at: Cloudflare Workers Static Assets serves clean URLs without
+      // the ".html" extension, and a folder of the site works too.
       const siteRoot = new URL('./', document.baseURI).pathname;
       let unwatchSubsite = () => {};
       let watchedSubsiteDoc = null;
