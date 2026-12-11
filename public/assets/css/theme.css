@@ -1,0 +1,120 @@
+/* Shared design tokens and base content styles used by both the main shell
+   (public/index.html) and standalone HTML subsites (templates/subsite.html). */
+
+@font-face {
+  font-family: 'Excelorate';
+  src: url('../../fonts/excelorate.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #0f1214;
+  --bg-hover: #1a1e22;
+  --bg-stripe: #12161a;
+  --fg: #e6e2d6;
+  --fg-muted: #ccc;
+  --link: #e5f5ff;
+  --link-hover: #fff6e5;
+  --border: #555;
+  --border-subtle: #333;
+  --error: #f88;
+
+  --font-display: 'Excelorate', 'Space Grotesk', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Carlito', Calibri, system-ui, -apple-system, sans-serif;
+
+  --panel-max-width: 1190px;
+  --sidebar-width: 260px;
+  --panel-gap: 9px;
+}
+
+html {
+  background-color: var(--bg);
+  scrollbar-color: #3a3a3c #1a1a1c;
+  scrollbar-width: thin;
+}
+
+body {
+  margin: 0;
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: normal;
+  color: var(--fg);
+  font-size: 28px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+h2,
+h3 {
+  font-family: var(--font-body);
+  color: var(--fg);
+}
+
+h2 { font-size: 22px; }
+h3 { font-size: 18px; }
+
+a { color: var(--link); }
+a:hover { color: var(--link-hover); text-decoration: underline; }
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+blockquote {
+  border-left: 3px solid var(--border);
+  margin-left: 0;
+  padding-left: 16px;
+  color: var(--fg-muted);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+/* The site's retro beveled button. */
+.title-button {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  color: var(--fg);
+  background-color: var(--bg);
+  padding: 6px 16px;
+  text-decoration: none;
+  border: 2px solid;
+  border-color: #666 #4d4d4d #5c5c5c #4d4d4d;
+  box-shadow:
+    inset 1px 1px 0 rgba(230, 226, 214, 0.08),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.title-button:hover {
+  background-color: var(--bg-hover);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.title-button:active {
+  border-color: #111 #666 #666 #111;
+  box-shadow:
+    inset 1px 1px 0 rgba(0, 0, 0, 0.6),
+    inset -1px -1px 0 rgba(230, 226, 214, 0.08);
+  padding: 7px 15px 5px 17px;
+}

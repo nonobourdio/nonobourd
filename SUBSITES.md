@@ -19,7 +19,7 @@ The page is a normal standalone web page, so it can be made with any tool, or wr
 - **No PHP or other server-side scripts in `public/`.** The site is served as static assets on Cloudflare Workers.
 - **Keep large videos on YouTube, Vimeo or imgur**, as the rest of the site does. Cloudflare Workers Static Assets has a 25 MB limit per file.
 - **Avoid heights based on the window**, such as `100vh`. The panel is sized to fit the page, not the other way around.
-- **Design for about 770 to 1100 px wide on a computer**, and make sure it still stacks on a phone. The panel is 60% of the window width at most. A page wider than the panel gets a horizontal scrollbar of its own.
+- **Design for about 700 to 870 px wide on a computer**, and make sure it still stacks on a phone. A page wider than the panel gets a horizontal scrollbar of its own.
 - **A page has no scrollbar inside the panel.** The panel is always exactly as tall as the page, including while its images arrive, and it follows when the window is resized.
 
 ## Links inside a page
@@ -30,13 +30,15 @@ The page is a normal standalone web page, so it can be made with any tool, or wr
 
 ## Match the frame
 
+`templates/subsite.html` links directly to `/assets/css/theme.css`, so new subsites automatically inherit the site's colours, typography, and `.title-button` styles:
+
 | What | Value |
 | --- | --- |
-| Page background | `#0f1214` |
-| Text | `#e6e2d6` |
-| Links | `#e5f5ff` |
-| Borders, lines | `#555` |
-| Body text | 18px, Calibri |
+| Page background | `#0f1214` (`--bg`) |
+| Text | `#e6e2d6` (`--fg`) |
+| Links | `#e5f5ff` (`--link`) |
+| Borders, lines | `#555` (`--border`) |
+| Body text | 18px, Carlito / Calibri |
 | Big titles | Excelorate (`/fonts/excelorate.otf`, fallback Space Grotesk) |
 
 ## Preview on your computer
@@ -44,10 +46,9 @@ The page is a normal standalone web page, so it can be made with any tool, or wr
 In a terminal, from the folder of the project:
 
 ```
-python scripts\scan-ressources.py public
-python -m http.server 8000 --directory public
+python3 scripts/dev.py
 ```
 
-Then open http://localhost:8000 in a browser. The first line updates the tree, the second one shows the site. Close the terminal to stop it.
+Then open http://127.0.0.1:8000 in a browser. The script regenerates `tree-content.json` automatically on refresh and disables browser caching while previewing. Press `Ctrl+C` (or close the terminal) to stop it.
 
 Opening `index.html` by double-clicking it does not work: the site needs to be served.

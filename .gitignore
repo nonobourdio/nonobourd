@@ -1,7 +1,6 @@
 .wrangler/
 node_modules/
 .zcode/
-public/.obsidian/
 __pycache__/
 *.pyc
 .DS_Store
