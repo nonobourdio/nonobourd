@@ -1,4 +1,6 @@
-# Concours Blender Community, mai 2025 :
+# Concours Blender
+Serveur discord "Blender Community", mai 2025
+
 ![concours](images/concours.webp)
 
 *Topic : "desert"*
@@ -8,4 +10,4 @@ Il faut suivre un ensemble de règles :
 - Tout assets "third-party" ou créé auparavant doit représenter moins de 20% de la scène finale
 
 Je vous passe le reste, au final j'ai juste tout fait de zéro et c'était super cool à réaliser.
-(J'ai ni gagné, ni fini dans le top 3)
+(J'ai ni gagné, ni fini dans le top 3...) mais c'était une bonne expérience que je reccomande fortement à tout ceux qui souhaitent se lancer dans la 3D.
