@@ -13,24 +13,23 @@ body {
   isolation: isolate;
 }
 
-/* Faint radial brightening toward the content area, genuinely
-   dithered with an 8x8 Bayer matrix (algorithm from
-   hbldh/hitherdither, ref: http://caca.zoy.org/study/part2.html):
-   the transition between the two colors is made of the ordered
-   dithering pattern, not a smooth gradient. Tile is 540x540 and
-   seamless (its whole perimeter is the edge color), so cover
-   fills any viewport without visible seams. */
+/* Subtle vignette based on the previous dithered background palette:
+   softly lifts the center (#14181b) behind the content panels and
+   darkens smoothly toward --bg (#0f1214) at the viewport edges. */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -2;
   background-color: var(--bg);
-  background-image: url("../../media/bg-dither.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-  image-rendering: pixelated;
+  background-image: radial-gradient(
+    ellipse at center,
+    #14181b 0%,
+    #13171a 28%,
+    #111517 54%,
+    #101315 76%,
+    var(--bg) 96%
+  );
   pointer-events: none;
 }
 
@@ -39,17 +38,18 @@ body::before {
 }
 
 .title {
-  color: var(--fg);
-  font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: 600;
-  padding: 10px;
   display: inline-block;
-  text-decoration: underline;
+  padding: 10px;
+  line-height: 0;
+}
+
+.title img {
+  display: block;
+  width: 32px;
+  height: 32px;
 }
 
 .title:hover {
-  color: var(--fg);
   opacity: 0.8;
 }
 
