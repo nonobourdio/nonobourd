@@ -112,6 +112,13 @@ async function start() {
       return;
     }
 
+    if (tree.pageMap[name] === 'folder-html') {
+      if (!subsite.load(name, `${name}/currentfolder.html`)) {
+        showNotFound();
+      }
+      return;
+    }
+
     const fallbackTitle = tree.labelMap[name] || name.split('/').pop() || '';
 
     try {

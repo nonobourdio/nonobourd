@@ -1,0 +1,1287 @@
+<!-- tree: open -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commissions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <script>
+    if (window.self === window.top) {
+      document.documentElement.classList.add('is-standalone');
+    }
+  </script>
+  <style>
+    :root {
+      --surface: #14181b;
+      --surface-elevated: #1a2025;
+      --surface-deep: #111518;
+      --line: rgba(230, 226, 214, 0.13);
+      --line-strong: rgba(230, 226, 214, 0.28);
+      --ink: #e6e2d6;
+      --ink-muted: #b9b5aa;
+      --ink-dim: #8a877f;
+      --pill-bg: #1b2025;
+      --pill-hover: #252c33;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Standalone fallback when opened outside the main shell iframe */
+    .standalone-bar {
+      display: none;
+    }
+
+    html.is-standalone body {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    html.is-standalone .standalone-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .standalone-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: normal;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .standalone-back {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      color: var(--link);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--line);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .standalone-back:hover {
+      background: var(--pill-hover);
+      border-color: var(--line-strong);
+      color: var(--link-hover);
+      text-decoration: none;
+    }
+
+    .commissions {
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+      padding: 2px 0 6px;
+    }
+
+    /* Shared section eyebrow header */
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-index {
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .section-label {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .section-rule {
+      flex: 1 1 auto;
+      height: 1px;
+      background: var(--line);
+      min-width: 16px;
+    }
+
+    /* Pills & buttons */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition:
+        background-color 0.2s var(--ease-out),
+        color 0.2s var(--ease-out),
+        border-color 0.2s var(--ease-out),
+        transform 0.2s var(--ease-out);
+    }
+
+    .pill-btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .pill-btn:active {
+      transform: translateY(0);
+    }
+
+    .pill-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .pill-primary {
+      background-color: var(--ink);
+      color: #0f1214;
+      border-color: var(--ink);
+    }
+
+    .pill-primary:hover {
+      background-color: var(--link-hover);
+      border-color: var(--link-hover);
+      color: #0f1214;
+    }
+
+    .pill-secondary {
+      background-color: var(--pill-bg);
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .pill-secondary:hover {
+      background-color: var(--pill-hover);
+      border-color: rgba(230, 226, 214, 0.45);
+      color: var(--link-hover);
+    }
+
+    /* ---- Hero / Intro band ---- */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.85fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      padding: 22px 24px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      background-image:
+        radial-gradient(rgba(230, 226, 214, 0.055) 1px, transparent 1px);
+      background-size: 18px 18px;
+      overflow: hidden;
+    }
+
+    .hero-copy::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(20, 24, 27, 0.15) 0%, rgba(15, 18, 20, 0.88) 78%);
+      pointer-events: none;
+    }
+
+    .hero-copy > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background-color: var(--pill-bg);
+      border: 1px solid var(--line);
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .eyebrow svg {
+      width: 12px;
+      height: 12px;
+      color: var(--ink);
+    }
+
+    .hero-heading {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: clamp(24px, 3.2vw, 31px);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    .hero-aside {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background-color: var(--surface-deep);
+    }
+
+    .stat-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-item {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat-value {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      margin-top: 4px;
+      font-family: var(--font-heading);
+      font-size: 12px;
+      color: var(--ink-dim);
+      line-height: 1.3;
+    }
+
+    .hero-meta-line {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .hero-meta-line strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ---- Clients bento grid ---- */
+    .clients-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .client-card {
+      --card-accent: rgba(230, 226, 214, 0.14);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      overflow: hidden;
+      transition:
+        border-color 0.25s var(--ease-out),
+        transform 0.25s var(--ease-out),
+        background-color 0.25s var(--ease-out);
+    }
+
+    .client-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at 18% 12%,
+        var(--card-accent) 0%,
+        transparent 62%
+      );
+      opacity: 0.4;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-out);
+    }
+
+    .client-card:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
+      background-color: #161b1f;
+    }
+
+    .client-card:hover::before {
+      opacity: 0.9;
+    }
+
+    .client-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+
+    .accent-squiduu { --card-accent: rgba(247, 201, 14, 0.11); }
+    .accent-ca { --card-accent: rgba(240, 109, 36, 0.12); }
+    .accent-alius { --card-accent: rgba(85, 196, 235, 0.11); }
+    .accent-fog { --card-accent: rgba(230, 226, 214, 0.08); }
+
+    .quote-body {
+      margin: 0;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .quote-mark {
+      font-family: var(--font-heading);
+      font-size: 30px;
+      line-height: 0.8;
+      color: var(--ink-dim);
+      user-select: none;
+    }
+
+    .quote-text {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .client-foot {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .client-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(230, 226, 214, 0.18);
+      background-color: var(--surface-deep);
+    }
+
+    .client-identity {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .client-name {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .client-role {
+      margin-top: 2px;
+      font-size: 13.5px;
+      line-height: 1.3;
+      color: var(--ink-dim);
+    }
+
+    .client-link,
+    .client-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .client-link {
+      background-color: var(--pill-bg);
+      border: 1px solid var(--line);
+      color: var(--link);
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .client-link:hover {
+      background-color: var(--pill-hover);
+      border-color: var(--line-strong);
+      color: var(--link-hover);
+      text-decoration: none;
+    }
+
+    .client-tag {
+      background-color: rgba(230, 226, 214, 0.05);
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+    }
+
+    /* Special Fogmine collaboration card */
+    .client-card.is-collab {
+      background-color: var(--surface-deep);
+      border-style: solid;
+      border-color: rgba(230, 226, 214, 0.16);
+    }
+
+    .collab-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .collab-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--pill-bg);
+      border: 1px solid var(--line);
+      font-family: var(--font-heading);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .collab-thumb {
+      display: block;
+      width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background-color: #0b0d0f;
+      transition: border-color 0.2s ease;
+    }
+
+    .collab-thumb:hover {
+      border-color: var(--line-strong);
+    }
+
+    .collab-thumb img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .collab-desc {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .collab-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      font-family: var(--font-heading);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .collab-jump:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    /* ---- Featured project showcase (Qor) ---- */
+    .featured-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(290px, 1fr);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      overflow: hidden;
+    }
+
+    .featured-media {
+      display: flex;
+      flex-direction: column;
+      background-color: #0b0d0f;
+      border-right: 1px solid var(--line);
+      min-width: 0;
+    }
+
+    .stage-link {
+      position: relative;
+      display: block;
+      flex: 1 1 auto;
+      min-height: 250px;
+      width: 100%;
+      overflow: hidden;
+      background-color: #0b0d0f;
+    }
+
+    .stage-img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.22s ease, transform 0.55s var(--ease-out);
+    }
+
+    .stage-link:hover .stage-img {
+      transform: scale(1.03);
+    }
+
+    .stage-img.is-switching {
+      opacity: 0.2;
+    }
+
+    .stage-caption {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background-color: rgba(15, 18, 20, 0.78);
+      border: 1px solid rgba(230, 226, 214, 0.22);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      pointer-events: none;
+    }
+
+    .filmstrip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 10px 12px;
+      background-color: var(--surface-deep);
+      border-top: 1px solid var(--line);
+    }
+
+    .frame-btn {
+      appearance: none;
+      padding: 0;
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #0b0d0f;
+      cursor: pointer;
+      aspect-ratio: 16 / 9;
+      opacity: 0.65;
+      transition: opacity 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .frame-btn:hover {
+      opacity: 0.95;
+      border-color: var(--line-strong);
+    }
+
+    .frame-btn[aria-pressed="true"] {
+      opacity: 1;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 1px var(--ink);
+    }
+
+    .frame-btn img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .featured-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px 24px;
+      min-width: 0;
+    }
+
+    .featured-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .featured-title {
+      margin: 4px 0 0;
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: normal;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .featured-subtitle {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .featured-desc {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--pill-bg);
+      border: 1px solid var(--line);
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .featured-credit {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--ink-dim);
+    }
+
+    .featured-credit a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .featured-credit a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    .featured-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* ---- Process / Workflow strip ---- */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .process-step {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .process-step:first-child {
+      padding-left: 4px;
+    }
+
+    .process-step:last-child {
+      padding-right: 4px;
+    }
+
+    .process-step + .process-step {
+      border-left: 1px solid var(--line);
+    }
+
+    .step-num {
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-title {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .step-desc {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    /* ---- Contact CTA band ---- */
+    .contact-band {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 26px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      background-image: radial-gradient(
+        ellipse at 88% 15%,
+        rgba(230, 226, 214, 0.07) 0%,
+        transparent 60%
+      );
+    }
+
+    .contact-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .contact-title {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .contact-desc {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      max-width: 48ch;
+    }
+
+    .contact-alt {
+      margin-top: 4px;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      color: var(--ink-dim);
+    }
+
+    .contact-alt a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .contact-alt a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* ---- Responsive layout ---- */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-card {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-media {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stage-link {
+        flex: none;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+      }
+
+      .contact-band {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .span-6,
+      .span-7,
+      .span-5 {
+        grid-column: 1 / -1;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-step,
+      .process-step:first-child,
+      .process-step:last-child {
+        padding: 16px 4px;
+      }
+
+      .process-step + .process-step {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 460px) {
+      .commissions {
+        gap: 28px;
+      }
+
+      .hero-copy,
+      .hero-aside,
+      .client-card,
+      .featured-body,
+      .contact-band {
+        padding: 18px;
+      }
+
+      .client-foot {
+        flex-wrap: wrap;
+      }
+
+      .client-link,
+      .client-tag {
+        margin-left: auto;
+      }
+
+      .filmstrip {
+        gap: 6px;
+        padding: 8px 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pill-btn,
+      .client-card,
+      .client-card::before,
+      .client-link,
+      .collab-thumb,
+      .stage-img,
+      .frame-btn,
+      .standalone-back {
+        transition: none;
+      }
+
+      .pill-btn:hover,
+      .client-card:hover,
+      .stage-link:hover .stage-img {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="standalone-bar">
+    <h1 class="standalone-title">Commissions</h1>
+    <a class="standalone-back" href="/index.html#Portfolio/Commissions">← Retour au site</a>
+  </header>
+
+  <div class="commissions">
+    <!-- Hero / Overview -->
+    <section class="hero" aria-label="Présentation des commissions">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 1.75L13.75 5v6L8 14.25 2.25 11V5L8 1.75z"/>
+            <path d="M2.25 5L8 8.25 13.75 5M8 8.25v6"/>
+          </svg>
+          3D · Blender · Post-prod
+        </span>
+        <h2 class="hero-heading">Clients &amp; collaborations</h2>
+        <p class="hero-lead">
+          Voici les personnes avec lesquelles j’ai pu travailler pendant mon parcours — créateurs YouTube, vidéos 3D et formations dédiées aux miniamakers.
+        </p>
+      </div>
+
+      <aside class="hero-aside" aria-label="Repères rapides">
+        <div class="stat-list">
+          <div class="stat-item">
+            <div class="stat-value">4</div>
+            <div class="stat-label">Clients &amp; projets</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">3D</div>
+            <div class="stat-label">Blender &amp; compositing</div>
+          </div>
+        </div>
+        <div class="hero-meta-line">
+          Aussi à l’aise avec <strong>Affinity</strong>, <strong>Cavalry</strong>, <strong>After Effects</strong> et <strong>DaVinci Resolve</strong>.
+        </div>
+        <div class="hero-actions">
+          <a class="pill-btn pill-primary" href="#contact">
+            Discuter d’un projet
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 8h9M8.5 3.5L13 8l-4.5 4.5"/>
+            </svg>
+          </a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Clients & Testimonials -->
+    <section aria-labelledby="clients-title">
+      <div class="section-head">
+        <span class="section-index">01</span>
+        <h2 class="section-label" id="clients-title">Clients &amp; avis</h2>
+        <span class="section-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="clients-grid">
+        <!-- SQUIDUU -->
+        <article class="client-card span-6 accent-squiduu">
+          <blockquote class="quote-body">
+            <span class="quote-mark" aria-hidden="true">«</span>
+            <p class="quote-text">
+              Noé est très réactif, il comprend parfaitement la vision des projets, je le recommande à 100% !
+            </p>
+          </blockquote>
+          <footer class="client-foot">
+            <img class="client-avatar" src="/images/pdp/squiduu.jpg" alt="Photo de profil de SQUIDUU" width="160" height="160" decoding="async">
+            <div class="client-identity">
+              <div class="client-name">SQUIDUU</div>
+              <div class="client-role">YouTubeur</div>
+            </div>
+            <a class="client-link" href="https://www.youtube.com/@SQUIDUU" target="_blank" rel="noopener noreferrer" aria-label="Chaîne YouTube de SQUIDUU">
+              YouTube
+              <span aria-hidden="true">↗</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Culture Adventure -->
+        <article class="client-card span-6 accent-ca">
+          <blockquote class="quote-body">
+            <span class="quote-mark" aria-hidden="true">«</span>
+            <p class="quote-text">
+              Investi et à l’écoute des besoins demandés tout en apportant sa contribution creative et artistique
+            </p>
+          </blockquote>
+          <footer class="client-foot">
+            <img class="client-avatar" src="/images/pdp/cultureadventure.jpg" alt="Photo de profil de Culture Adventure" width="160" height="160" decoding="async">
+            <div class="client-identity">
+              <div class="client-name">Culture Adventure</div>
+              <div class="client-role">YouTubeur</div>
+            </div>
+            <a class="client-link" href="https://www.youtube.com/@CulturAdventure" target="_blank" rel="noopener noreferrer" aria-label="Chaîne YouTube de Culture Adventure">
+              YouTube
+              <span aria-hidden="true">↗</span>
+            </a>
+          </footer>
+        </article>
+
+        <!-- Académie Alius -->
+        <article class="client-card span-7 accent-alius">
+          <blockquote class="quote-body">
+            <span class="quote-mark" aria-hidden="true">«</span>
+            <p class="quote-text">
+              J’ai regardé les vidéos et c’est trop cool franchement j’aime beaucoup la façon dont tu expliques !
+            </p>
+          </blockquote>
+          <footer class="client-foot">
+            <img class="client-avatar" src="/images/pdp/alius.webp" alt="Photo de profil de l'Académie Alius" width="160" height="160" decoding="async">
+            <div class="client-identity">
+              <div class="client-name">Académie Alius</div>
+              <div class="client-role">Formation 3D dédiée aux miniamakers</div>
+            </div>
+            <span class="client-tag">Formation 3D</span>
+          </footer>
+        </article>
+
+        <!-- Fogmine -->
+        <article class="client-card span-5 accent-fog is-collab">
+          <div class="collab-top">
+            <span class="collab-badge">Collaboration · Qor</span>
+            <a class="collab-thumb" href="/index.html#Portfolio/Commissions/Qor" aria-label="Ouvrir le projet Qor">
+              <img src="/images/miniature.webp" alt="Aperçu de la vidéo La fin de ce jeu nous tuera tous de Fog" decoding="async">
+            </a>
+            <p class="collab-desc">
+              Réalisation des scènes 3D de la vidéo « La fin de ce jeu nous tuera tous ».
+            </p>
+            <a class="collab-jump" href="/index.html#Portfolio/Commissions/Qor">
+              Voir les coulisses <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <footer class="client-foot">
+            <img class="client-avatar" src="/images/pdp/fogmine.jpg" alt="Photo de profil de Fogmine" width="160" height="160" decoding="async">
+            <div class="client-identity">
+              <div class="client-name">Fogmine</div>
+              <div class="client-role">YouTubeur</div>
+            </div>
+            <a class="client-link" href="https://www.youtube.com/@FogMine" target="_blank" rel="noopener noreferrer" aria-label="Chaîne YouTube de Fogmine">
+              YouTube
+              <span aria-hidden="true">↗</span>
+            </a>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Featured Project -->
+    <section aria-labelledby="featured-title">
+      <div class="section-head">
+        <span class="section-index">02</span>
+        <h2 class="section-label" id="featured-title">Projet mis en avant</h2>
+        <span class="section-rule" aria-hidden="true"></span>
+      </div>
+
+      <article class="featured-card">
+        <div class="featured-media">
+          <a class="stage-link" href="/index.html#Portfolio/Commissions/Qor" aria-label="Ouvrir l’étude de cas Qor">
+            <img class="stage-img" id="qor-stage" src="/images/foret.webp" alt="Rendu 3D de la scène de la forêt pour le projet Qor" decoding="async">
+            <span class="stage-caption" id="qor-caption">Scène de la forêt</span>
+          </a>
+          <div class="filmstrip" role="group" aria-label="Aperçus des scènes du projet Qor">
+            <button type="button" class="frame-btn" aria-pressed="true" aria-label="Afficher la scène de la forêt" data-src="/images/foret.webp" data-alt="Rendu 3D de la scène de la forêt pour le projet Qor" data-caption="Scène de la forêt">
+              <img src="/images/foret.webp" alt="" decoding="async">
+            </button>
+            <button type="button" class="frame-btn" aria-pressed="false" aria-label="Afficher le gros plan clavier" data-src="/images/wide.webp" data-alt="Gros plan sur le clavier rétroéclairé du PC portable pour Qor" data-caption="Gros plan clavier">
+              <img src="/images/wide.webp" alt="" decoding="async">
+            </button>
+            <button type="button" class="frame-btn" aria-pressed="false" aria-label="Afficher le plan coccinelle" data-src="/images/coccinnelle.webp" data-alt="Plan macro d'une coccinelle sur l'écran pour Qor" data-caption="Plan coccinelle">
+              <img src="/images/coccinnelle.webp" alt="" decoding="async">
+            </button>
+            <button type="button" class="frame-btn" aria-pressed="false" aria-label="Afficher la vue aérienne" data-src="/images/vueduhaut.webp" data-alt="Vue aérienne de la table et du PC dans la forêt pour Qor" data-caption="Vue aérienne">
+              <img src="/images/vueduhaut.webp" alt="" decoding="async">
+            </button>
+          </div>
+        </div>
+
+        <div class="featured-body">
+          <div class="featured-header">
+            <span class="eyebrow">Collaboration · Fog</span>
+            <h3 class="featured-title">Qor</h3>
+            <p class="featured-subtitle">La fin de ce jeu nous tuera tous</p>
+          </div>
+
+          <p class="featured-desc">
+            Mise en place des scènes 3D de la vidéo en collaboration avec Fog : modélisation, matériaux, compositing, cadrage partagé et scènes complètes en POV.
+          </p>
+
+          <div class="chip-row" aria-label="Rôles et outils">
+            <span class="chip">Modélisation</span>
+            <span class="chip">Matériaux</span>
+            <span class="chip">Compositing</span>
+            <span class="chip">Blender</span>
+          </div>
+
+          <p class="featured-credit">
+            Iceberg réalisé par <a href="https://www.instagram.com/adam_onetake/" target="_blank" rel="noopener noreferrer">Adam Onetake</a>.
+          </p>
+
+          <div class="featured-actions">
+            <a class="pill-btn pill-primary" href="/index.html#Portfolio/Commissions/Qor">
+              Voir le projet
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="pill-btn pill-secondary" href="https://youtu.be/ySebnw43OyE" target="_blank" rel="noopener noreferrer">
+              Vidéo YouTube
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Process / Workflow -->
+    <section aria-labelledby="workflow-title">
+      <div class="section-head">
+        <span class="section-index">03</span>
+        <h2 class="section-label" id="workflow-title">Comment je travaille</h2>
+        <span class="section-rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step">
+          <span class="step-num">01</span>
+          <h3 class="step-title">Échange &amp; vision</h3>
+          <p class="step-desc">On pose l’ambiance, les références et les besoins de la vidéo pour partir dans la bonne direction dès le début.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">02</span>
+          <h3 class="step-title">Scènes 3D sur Blender</h3>
+          <p class="step-desc">Modélisation, matériaux, éclairage et mise en place des plans, avec des retours simples tout au long de la prod.</p>
+        </div>
+        <div class="process-step">
+          <span class="step-num">03</span>
+          <h3 class="step-title">Compositing &amp; rendu</h3>
+          <p class="step-desc">Finitions dans Blender, After Effects ou DaVinci Resolve pour livrer une image propre et prête au montage.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="contact-band" id="contact" aria-labelledby="contact-title">
+      <div class="contact-copy">
+        <h2 class="contact-title" id="contact-title">Un projet en tête ?</h2>
+        <p class="contact-desc">
+          Pour discuter d’une vidéo, d’une miniature ou d’une scène 3D, le plus simple est de m’écrire directement sur Discord ou Instagram.
+        </p>
+        <div class="contact-alt">
+          Envie d’en voir plus ? <a href="/index.html#Portfolio/Perso">Parcourir mes projets perso →</a>
+        </div>
+      </div>
+
+      <div class="contact-actions">
+        <a class="pill-btn pill-primary" href="https://discord.com/users/1121043910546952273" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          Discord
+        </a>
+        <a class="pill-btn pill-secondary" href="https://instagram.com/nonobourdio/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
+            <circle cx="12" cy="12" r="4.2"/>
+            <circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          Instagram
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('qor-stage');
+      const caption = document.getElementById('qor-caption');
+      const buttons = Array.from(document.querySelectorAll('.frame-btn'));
+      if (!stage || !caption || !buttons.length) return;
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextSrc = btn.dataset.src;
+          const nextAlt = btn.dataset.alt || '';
+          const nextCaption = btn.dataset.caption || '';
+          if (!nextSrc || btn.getAttribute('aria-pressed') === 'true') return;
+
+          buttons.forEach((other) => {
+            other.setAttribute('aria-pressed', String(other === btn));
+          });
+
+          stage.classList.add('is-switching');
+          const apply = () => {
+            stage.src = nextSrc;
+            stage.alt = nextAlt;
+            caption.textContent = nextCaption;
+            requestAnimationFrame(() => stage.classList.remove('is-switching'));
+          };
+
+          const preload = new Image();
+          preload.onload = apply;
+          preload.onerror = apply;
+          preload.src = nextSrc;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

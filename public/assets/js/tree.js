@@ -100,7 +100,11 @@ function createItem(item) {
 function registerPages(items, pageMap, labelMap) {
   for (const item of items) {
     if (item.path) {
-      pageMap[item.path] = item.children ? 'folder' : 'leaf';
+      pageMap[item.path] = item.children
+        ? item.html
+          ? 'folder-html'
+          : 'folder'
+        : 'leaf';
       labelMap[item.path] = item.name;
     }
     if (item.children) {

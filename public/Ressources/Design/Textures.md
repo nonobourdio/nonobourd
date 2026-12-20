@@ -1,2 +1,0 @@
-# Textures
-https://texturelabs.org/

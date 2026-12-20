@@ -33,26 +33,29 @@ ASSET_EXTENSIONS = (
     '.woff', '.woff2', '.ttf', '.otf', '.mp4', '.webm', '.ogg', '.mp3',
 )
 
-# Tree behaviour markers, read from a folder's currentfolder.md. As HTML
-# comments they are invisible in the rendered page and can sit anywhere
-# in the file.
+# Tree behaviour markers, read from a folder's currentfolder.html or
+# currentfolder.md. As HTML comments they are invisible in the rendered page
+# and can sit anywhere in the file.
 #
 #   <!-- tree: open -->   expand the folder in the tree at launch
 #                        (absent = collapsed by default)
 #   <!-- tree: recent --> sort the folder's children by most recent
 #                        modification first (inherited by subfolders),
 #                        instead of the default alphabetical order
+CURRENTFOLDER_FILES = ('currentfolder.html', 'currentfolder.md')
 OPEN_RE = re.compile(r'<!--\s*tree:\s*open\s*-->', re.IGNORECASE)
 RECENT_RE = re.compile(r'<!--\s*tree:\s*recent\s*-->', re.IGNORECASE)
 MD_IMAGE_RE = re.compile(r'!\[[^\]]*\]\(([^)]+)\)')
 
 
 def read_currentfolder(dirpath):
-    try:
-        with open(os.path.join(dirpath, 'currentfolder.md'), encoding='utf-8') as fp:
-            return fp.read()
-    except FileNotFoundError:
-        return None
+    for filename in CURRENTFOLDER_FILES:
+        try:
+            with open(os.path.join(dirpath, filename), encoding='utf-8') as fp:
+                return filename, fp.read()
+        except FileNotFoundError:
+            continue
+    return None, None
 
 
 def load_git_mtimes(root):
@@ -127,9 +130,9 @@ def scan_dir(dirpath, prefix, get_mtime, recent=False, depth=0):
     """Scan a directory and return its clickable children.
 
     A folder becomes a clickable tree node only if it contains a
-    'currentfolder.md' inside it. Otherwise it is a plain grouping
-    folder: still shown (so its children are reachable), but without
-    a 'path' and therefore not clickable.
+    'currentfolder.html' or 'currentfolder.md' inside it. Otherwise it is a
+    plain grouping folder: still shown (so its children are reachable), but
+    without a 'path' and therefore not clickable.
 
     With recent=True (or the folder's own <!-- tree: recent --> marker),
     children are sorted most-recently-modified first instead of
@@ -144,15 +147,17 @@ def scan_dir(dirpath, prefix, get_mtime, recent=False, depth=0):
         if os.path.isdir(fullpath):
             if should_skip_dir(entry, depth):
                 continue
-            content = read_currentfolder(fullpath)
+            folder_file, content = read_currentfolder(fullpath)
             folder_recent = recent or (content is not None and bool(RECENT_RE.search(content)))
             children = scan_dir(fullpath, f'{prefix}{entry}/', get_mtime, folder_recent, depth + 1)
             if not children:
                 continue
             item = {'name': entry, 'children': children, '_key': max(c['_key'] for c in children)}
-            if content is not None:
-                item['_key'] = max(item['_key'], get_mtime(os.path.join(fullpath, 'currentfolder.md')))
+            if folder_file is not None:
+                item['_key'] = max(item['_key'], get_mtime(os.path.join(fullpath, folder_file)))
                 item['path'] = f'{prefix}{entry}'
+                if folder_file.endswith('.html'):
+                    item['html'] = True
                 if OPEN_RE.search(content):
                     item['open'] = True
             entries.append(item)
@@ -161,8 +166,9 @@ def scan_dir(dirpath, prefix, get_mtime, recent=False, depth=0):
             # An .html file is a "subsite": a standalone page that the
             # frame displays inside the main panel. Unlike a markdown
             # leaf its path keeps the extension, which is how the frame
-            # tells a subsite from a markdown page.
-            if entry in EXCLUDE_HTML:
+            # tells a subsite from a markdown page. currentfolder.html is
+            # the folder's own landing page and is exposed via the parent.
+            if entry == 'currentfolder.html' or entry in EXCLUDE_HTML:
                 continue
             entries.append({'name': entry[:-5], 'path': f'{prefix}{entry}', '_key': get_mtime(fullpath)})
 

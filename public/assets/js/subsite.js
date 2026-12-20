@@ -187,7 +187,7 @@ export function createSubsiteController({
     wait(0);
   }
 
-  function load(name) {
+  function load(name, src = name) {
     if (!(name in pageMap)) return false;
 
     titleEl.querySelectorAll('.title-button').forEach((el) => el.remove());
@@ -222,7 +222,7 @@ export function createSubsiteController({
     };
 
     frame.addEventListener('load', attach);
-    frame.src = encodePath(name);
+    frame.src = encodePath(src);
 
     whenSubsiteStarts(frame, (doc) => {
       attach();
