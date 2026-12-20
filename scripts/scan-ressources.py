@@ -241,7 +241,7 @@ def check_site(root='public'):
                         if not os.path.exists(asset_path):
                             errors.append(f'{relpath}: missing local image "{target}"')
 
-    combined_sources = '\n'.join(source_blobs)
+    combined_sources = unquote('\n'.join(source_blobs))
     for asset_dir in ASSET_DIRS:
         base = os.path.join(root, asset_dir)
         if not os.path.isdir(base):
@@ -252,7 +252,7 @@ def check_site(root='public'):
                     continue
                 fullpath = os.path.join(dirpath, filename)
                 rel = os.path.relpath(fullpath, root).replace(os.sep, '/')
-                if rel not in combined_sources and filename not in combined_sources:
+                if rel not in combined_sources:
                     warnings.append(f'unused asset: {rel}')
 
     return errors, warnings
