@@ -19,6 +19,7 @@
   --link-hover: #fff6e5;
   --border: #555;
   --border-subtle: #333;
+  --frame-border: #1b2025;
   --error: #f88;
 
   --font-display: 'Excelorate', 'Space Grotesk', sans-serif;
@@ -28,7 +29,7 @@
   --panel-max-width: 1190px;
   --sidebar-width: 260px;
   --panel-gap: 9px;
-  --corner-radius: 4px;
+  --corner-radius: 22px;
 }
 
 html {

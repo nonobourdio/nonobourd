@@ -69,11 +69,14 @@ body::before {
 }
 
 .profile-pic {
-  border: 2px solid var(--border);
+  border: 2px solid var(--frame-border);
   border-radius: var(--corner-radius);
   overflow: hidden;
   background-color: var(--bg);
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
 }
 
 .profile-pic img {
@@ -93,7 +96,7 @@ body::before {
   --tree-morph-shift: 6px;
 
   position: relative;
-  border: 2px solid var(--border);
+  border: 2px solid var(--frame-border);
   border-radius: var(--corner-radius);
   background-color: var(--bg);
   margin-top: 8px;
@@ -343,7 +346,7 @@ body::before {
 .mainpage {
   flex: 1 1 0;
   min-width: 0;
-  border: 2px solid var(--border);
+  border: 2px solid var(--frame-border);
   border-radius: var(--corner-radius);
   background-color: var(--bg);
   color: var(--fg);

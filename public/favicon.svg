@@ -1,8 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 8.4666665 8.4666666">
-  <defs>
-    <marker id="dot" style="overflow:visible" refX="0" refY="0" orient="auto" markerWidth="0.2" markerHeight="0.2" viewBox="0 0 1 1" preserveAspectRatio="xMidYMid">
-      <path transform="scale(0.5)" style="fill:context-stroke;fill-rule:evenodd;stroke:none" d="M 5,0 C 5,2.76 2.76,5 0,5 -2.76,5 -5,2.76 -5,0 c 0,-2.76 2.3,-5 5,-5 2.76,0 5,2.24 5,5 z"/>
-    </marker>
-  </defs>
-  <path style="fill:none;stroke:#fbfce6;stroke-width:1.12912;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:5.64559996,1.58076799;stroke-dashoffset:8.01675194;marker-end:url(#dot)" d="M 0.98882289,8.3484965 C -0.72169382,-1.8434727 3.6577064,0.89258657 3.6556816,0.98369727 3.5537005,5.5729319 3.5786829,7.8902119 3.5786829,7.8902119 6.8290595,8.0733327 9.4864182,4.7191976 6.6672386,1.1706482"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 1000 1000">
+  <path fill="#fbfce6" d="M 47 857 L 73 778 L 151 778 L 359 143 L 659 143 L 449 778 L 567 778 L 776 143 L 953 143 L 927 222 L 849 222 L 640 857 L 325 857 L 536 222 L 432 222 L 223 857 Z"/>
 </svg>
