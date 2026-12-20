@@ -24,6 +24,15 @@
         <img src="media/profile.png" alt="Portrait nonobourdio" width="780" height="720">
       </div>
       <nav class="page-switcher" aria-label="Navigation du site">
+        <svg class="tree-goo-defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="tree-goo" x="-25%" y="-100%" width="150%" height="300%" color-interpolation-filters="sRGB">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
+              <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
+              <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+            </filter>
+          </defs>
+        </svg>
         <ul class="tree"></ul>
       </nav>
     </aside>

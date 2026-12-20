@@ -84,150 +84,259 @@ body::before {
 
 /* Tree navigation */
 .page-switcher {
+  --tree-pill-bg: #1b2025;
+  --tree-pill-hover: #252c33;
+  --tree-pill-active: var(--fg);
+  --tree-pill-active-fg: #0f1214;
+  --tree-row-height: 32px;
+  --tree-goo-gap: 3px;
+  --tree-morph-shift: 6px;
+
+  position: relative;
   border: 2px solid var(--border);
   border-radius: var(--corner-radius);
   background-color: var(--bg);
   margin-top: 8px;
+  padding: 10px 10px 10px 6px;
 }
 
-.page-switcher ul {
+.tree-goo-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tree,
+.tree ul {
   list-style: none;
   margin: 0;
-  padding: 10px;
-}
-
-.page-switcher li {
-  color: var(--fg);
-  font-family: var(--font-heading);
-  font-size: 16px;
-  font-weight: 500;
-  padding: 4px 0;
-}
-
-.page-switcher li a {
-  color: var(--fg);
-  text-decoration: none;
-}
-
-.page-switcher li a:hover {
-  color: var(--fg);
-  text-decoration: underline;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 
 .tree {
-  --spacing: 18px;
-  --radius: 8px;
-  margin-top: 6px;
+  padding-left: 8px;
 }
 
-.tree li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
+.tree-item {
+  min-width: 0;
+}
+
+.tree-row {
   position: relative;
-  padding-left: calc(2 * var(--spacing) - var(--radius) - 2px);
-  line-height: var(--spacing);
+  display: flex;
+  align-items: stretch;
+  gap: var(--tree-goo-gap);
+  min-height: var(--tree-row-height);
 }
 
-.tree ul {
-  margin-left: calc(var(--radius) - var(--spacing));
-  padding-left: 0;
-}
-
-.tree ul li {
-  border-left: 2px solid var(--border);
-}
-
-.tree ul li:last-child {
-  border-color: transparent;
-}
-
-.tree ul li::before {
-  content: '';
-  display: block;
+/* Gooey metaball background layer behind folder label & arrow */
+.tree-goo {
   position: absolute;
-  top: calc(var(--spacing) / -2);
-  left: -2px;
-  width: calc(var(--spacing) + 2px);
-  height: calc(var(--spacing) + 1px);
-  border: solid var(--border);
-  border-width: 0 0 2px 2px;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+  gap: var(--tree-goo-gap);
+  filter: url(#tree-goo);
+  pointer-events: none;
+  z-index: 0;
 }
 
-.tree li.collapsed > ul {
-  display: none;
+.tree-goo-pill {
+  flex: 1 1 0%;
+  min-width: 0;
+  border-radius: 999px;
+  background-color: var(--tree-pill-bg);
+  transition: background-color 0.2s ease;
 }
 
-.tree .toggle {
-  appearance: none;
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  line-height: inherit;
-  cursor: pointer;
-  display: inline-block;
-  flex: 0 0 auto;
-  width: 14px;
-  text-align: center;
-  user-select: none;
-  margin-right: 2px;
+.tree-goo-dot {
+  flex: 0 0 var(--tree-row-height);
+  width: var(--tree-row-height);
+  border-radius: 999px;
+  background-color: var(--tree-pill-bg);
+  transition:
+    transform 0.36s cubic-bezier(0.34, 1.45, 0.64, 1),
+    background-color 0.2s ease;
+}
+
+/* Foreground label (link or grouping-folder button) */
+.tree-label {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
   color: var(--fg);
+  font-family: var(--font-heading);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
 }
 
-.tree .toggle::before {
-  content: '';
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background-size: 8px 8px;
-  background-repeat: no-repeat;
-  background-position: center;
-  image-rendering: pixelated;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%278%27%20height%3D%278%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%270%27%20y%3D%272%27%20width%3D%278%27%20height%3D%271%27%20fill%3D%27%23e6e2d6%27%2F%3E%3Crect%20x%3D%271%27%20y%3D%273%27%20width%3D%276%27%20height%3D%271%27%20fill%3D%27%23e6e2d6%27%2F%3E%3Crect%20x%3D%272%27%20y%3D%274%27%20width%3D%274%27%20height%3D%271%27%20fill%3D%27%23e6e2d6%27%2F%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%272%27%20height%3D%271%27%20fill%3D%27%23e6e2d6%27%2F%3E%3C%2Fsvg%3E");
-}
-
-.tree li.collapsed > .toggle::before {
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%278%27%20height%3D%278%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%272%27%20y%3D%270%27%20width%3D%272%27%20height%3D%278%27%20fill%3D%27%23e6e2d6%27%2F%3E%3Crect%20x%3D%274%27%20y%3D%271%27%20width%3D%271%27%20height%3D%276%27%20fill%3D%27%23e6e2d6%27%2F%3E%3Crect%20x%3D%275%27%20y%3D%272%27%20width%3D%271%27%20height%3D%274%27%20fill%3D%27%23e6e2d6%27%2F%3E%3Crect%20x%3D%276%27%20y%3D%273%27%20width%3D%271%27%20height%3D%272%27%20fill%3D%27%23e6e2d6%27%2F%3E%3C%2Fsvg%3E");
-}
-
-.tree .toggle-spacer {
-  display: inline-block;
-  flex: 0 0 auto;
-  width: 14px;
-  margin-right: 2px;
+.tree-label:hover {
+  color: var(--link-hover);
+  text-decoration: none;
 }
 
 .tree .folder-label {
   appearance: none;
   background: none;
   border: 0;
-  padding: 0;
-  color: inherit;
-  font: inherit;
-  line-height: inherit;
   text-align: left;
   cursor: pointer;
 }
 
-.tree .folder-label:hover {
-  text-decoration: underline;
+/* Circular arrow toggle button */
+.tree .toggle {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  flex: 0 0 var(--tree-row-height);
+  width: var(--tree-row-height);
+  min-height: var(--tree-row-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: var(--fg-muted);
+  user-select: none;
+  transition:
+    transform 0.36s cubic-bezier(0.34, 1.45, 0.64, 1),
+    color 0.2s ease;
 }
 
-.tree li > a,
-.tree li > .folder-label {
-  flex: 1 1 0%;
-  min-width: 0;
-  word-break: break-word;
+.tree .toggle-icon {
+  display: block;
+  transform: rotate(90deg);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.tree [data-page].current {
+.tree-item.collapsed > .tree-row > .toggle .toggle-icon {
+  transform: rotate(0deg);
+}
+
+/* Morphing separation on hover / keyboard focus */
+.tree-item.is-folder > .tree-row:hover .tree-goo-dot,
+.tree-item.is-folder > .tree-row:focus-within .tree-goo-dot,
+.tree-item.is-folder > .tree-row:hover .toggle,
+.tree-item.is-folder > .tree-row:focus-within .toggle {
+  transform: translateX(calc(var(--tree-morph-shift) * -1));
+}
+
+.tree-item.is-folder > .tree-row:hover .tree-goo-pill,
+.tree-item.is-folder > .tree-row:focus-within .tree-goo-pill,
+.tree-item.is-folder > .tree-row:hover .tree-goo-dot,
+.tree-item.is-folder > .tree-row:focus-within .tree-goo-dot {
+  background-color: var(--tree-pill-hover);
+}
+
+.tree-item.is-folder > .tree-row:hover .toggle,
+.tree-item.is-folder > .tree-row:focus-within .toggle {
   color: var(--link-hover);
-  text-decoration: underline;
 }
 
-.tree li > ul {
-  flex: 1 0 100%;
+/* Leaf pills */
+.tree-item.is-leaf > .tree-row > .tree-label {
+  background-color: transparent;
+  color: var(--fg-muted);
+}
+
+.tree > .tree-item.is-leaf > .tree-row > .tree-label {
+  background-color: var(--tree-pill-bg);
+  color: var(--fg);
+}
+
+.tree-item.is-leaf > .tree-row > .tree-label:hover,
+.tree-item.is-leaf > .tree-row > .tree-label:focus-visible {
+  background-color: var(--tree-pill-hover);
+  color: var(--link-hover);
+}
+
+/* Active page state */
+.tree-item.is-leaf > .tree-row.is-current > .tree-label {
+  background-color: var(--tree-pill-active);
+  color: var(--tree-pill-active-fg);
+  font-weight: 600;
+}
+
+.tree-item.is-folder > .tree-row.is-current .tree-goo-pill,
+.tree-item.is-folder > .tree-row.is-current .tree-goo-dot {
+  background-color: var(--tree-pill-active);
+}
+
+.tree-item.is-folder > .tree-row.is-current > .tree-label,
+.tree-item.is-folder > .tree-row.is-current > .toggle {
+  color: var(--tree-pill-active-fg);
+  font-weight: 600;
+}
+
+/* Nested groups with smooth expand/collapse & subtle indent guide */
+.tree-children {
+  display: grid;
+  grid-template-rows: 1fr;
+  margin-top: 5px;
+  transition:
+    grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    margin-top 0.24s ease;
+}
+
+.tree-item.collapsed > .tree-children {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: 0;
+}
+
+.tree-children > ul {
+  overflow: hidden;
+  min-height: 0;
+  margin-left: 14px;
+  padding: 2px 4px 2px 12px;
+  border-left: 1px solid rgba(230, 226, 214, 0.14);
+  gap: 4px;
+}
+
+.tree-item.collapsed > .tree-children > ul {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.tree-children .tree-row {
+  --tree-row-height: 29px;
+}
+
+.tree-children .tree-label {
+  font-size: 13.5px;
+  padding: 5px 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-goo-pill,
+  .tree-goo-dot,
+  .tree-label,
+  .tree .toggle,
+  .tree .toggle-icon,
+  .tree-children {
+    transition: none;
+  }
 }
 
 /* Main content panel */
