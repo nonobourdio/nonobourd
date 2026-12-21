@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <script>
+    if (window.self === window.top) {
+      document.documentElement.classList.add('is-standalone');
+    }
+  </script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--mainframe-bg);
+      color: var(--fg);
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 18px;
+      line-height: 1.6;
+      padding: 2px 2px 4px;
+    }
+
+    /* Standalone fallback when opened directly outside the site shell */
+    .standalone-header {
+      display: none;
+    }
+
+    html.is-standalone {
+      background-color: var(--page-bg);
+      padding: 24px 18px 48px;
+    }
+
+    html.is-standalone body {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 22px 24px;
+      background-color: var(--mainframe-bg);
+      border: 2px solid var(--frame-border);
+      border-radius: var(--corner-radius);
+    }
+
+    html.is-standalone .standalone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
+
+    .standalone-title {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: normal;
+      line-height: 1.3;
+      color: var(--fg);
+    }
+
+    /* Main vertical stack */
+    .page-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      padding: 18px 20px 20px;
+      background-color: #2c2b29;
+      border: 0;
+      border-radius: 12px;
+    }
+
+    /* Hero card */
+    .hero-card {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .video-banner {
+      display: block;
+      border-radius: 10px;
+      overflow: hidden;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .video-banner:hover {
+      opacity: 0.92;
+      text-decoration: none;
+    }
+
+    .video-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .hero-text {
+      margin: 0;
+      color: var(--fg);
+    }
+
+    .hero-text a:hover {
+      background-color: var(--second);
+      color: var(--on-second);
+      border-radius: 3px;
+      text-decoration: none;
+    }
+
+    .hero-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      flex-wrap: wrap;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .zoom-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      color: var(--fg-muted);
+    }
+
+    .zoom-hint svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Pill links (matching Commissions page) */
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background-color: var(--fg);
+      color: var(--on-second);
+      border: 0;
+      font-family: var(--font-heading);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .pill-link:hover {
+      background-color: var(--second);
+      color: var(--on-second);
+      text-decoration: none;
+    }
+
+    .pill-link.pill-accent {
+      background-color: var(--second);
+      color: var(--on-second);
+    }
+
+    .pill-link.pill-accent:hover {
+      background-color: var(--second-hover);
+      color: var(--on-second);
+    }
+
+    .pill-link svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    /* Story sections */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--fg);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--bg);
+      color: var(--fg-muted);
+      font-family: var(--font-heading);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .tag.tag-accent {
+      background-color: var(--second);
+      color: var(--on-second);
+    }
+
+    .section-lead {
+      margin: 0 0 14px;
+      color: var(--fg);
+    }
+
+    /* Media layouts */
+    .media-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      align-items: start;
+    }
+
+    /* Ratio-matched pairs keep both images the exact same height without cropping */
+    .media-grid.pair-blackhole {
+      grid-template-columns: 1.905fr 1.782fr;
+    }
+
+    .media-grid.pair-pov {
+      grid-template-columns: 1.778fr 1.903fr;
+    }
+
+    .media-grid.pair-ladybug {
+      grid-template-columns: 1.782fr 1.914fr;
+    }
+
+    .media-item {
+      margin: 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .media-frame {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: var(--frame-border);
+    }
+
+    .media-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .media-frame img.zoomable {
+      cursor: zoom-in;
+      transition: opacity 0.15s ease;
+    }
+
+    .media-frame:hover img.zoomable {
+      opacity: 0.92;
+    }
+
+    .media-frame img.zoomable:focus-visible {
+      outline: 2px solid var(--second);
+      outline-offset: -2px;
+    }
+
+    .zoom-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background-color: rgba(36, 35, 33, 0.88);
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .zoom-badge svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .media-frame:hover .zoom-badge,
+    .media-frame:focus-within .zoom-badge {
+      opacity: 1;
+    }
+
+    .media-caption {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      line-height: 1.35;
+      color: var(--fg-muted);
+      padding: 0 2px;
+    }
+
+    /* Outro card */
+    .outro-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .outro-quote {
+      margin: 0;
+      padding: 2px 0 2px 14px;
+      border-left: 3px solid var(--second);
+      color: var(--fg);
+      font-size: 17.5px;
+      line-height: 1.55;
+    }
+
+    .outro-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Standalone lightbox (active only when opened outside the site shell) */
+    .standalone-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      cursor: zoom-out;
+    }
+
+    .standalone-lightbox.open {
+      display: flex;
+    }
+
+    .standalone-lightbox[hidden] {
+      display: none;
+    }
+
+    .standalone-lightbox img {
+      max-width: 95vw;
+      max-height: 95vh;
+      border: 1px solid rgba(255, 239, 128, 0.25);
+    }
+
+    @media (max-width: 600px) {
+      .card,
+      .hero-card {
+        padding: 14px 14px 16px;
+      }
+
+      .media-grid,
+      .media-grid.pair-blackhole,
+      .media-grid.pair-pov,
+      .media-grid.pair-ladybug {
+        grid-template-columns: 1fr;
+      }
+
+      .zoom-hint {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .video-banner,
+      .pill-link,
+      .media-frame img.zoomable,
+      .zoom-badge {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="standalone-header">
+    <h1 class="standalone-title">Qor</h1>
+    <a class="pill-link" href="/index.html#Portfolio/Commissions/Qor.html">← Retour au site</a>
+  </header>
+
+  <article class="page-stack">
+    <section class="card hero-card" aria-label="Présentation du projet">
+      <a class="video-banner" href="https://youtu.be/ySebnw43OyE" target="_blank" rel="noopener noreferrer" aria-label="Regarder la vidéo « La fin de ce jeu nous tuera tous » sur YouTube">
+        <img src="/images/miniature.webp" alt="Miniature de la vidéo « La fin de ce jeu nous tuera tous » de Fog" width="896" height="225" decoding="async" fetchpriority="high">
+      </a>
+
+      <p class="hero-text">
+        J’ai réalisé la 3D de cette vidéo :
+        <a href="https://youtu.be/ySebnw43OyE" target="_blank" rel="noopener noreferrer">La fin de ce jeu nous tuera tous</a>,
+        en collaboration avec <a href="https://www.youtube.com/@FogMine" target="_blank" rel="noopener noreferrer">Fog</a>
+        (sauf l’iceberg qui a été fait par <a href="https://www.instagram.com/adam_onetake/" target="_blank" rel="noopener noreferrer">Adam Onetake</a>).
+      </p>
+
+      <div class="hero-bar">
+        <div class="actions">
+          <a class="pill-link pill-accent" href="https://youtu.be/ySebnw43OyE" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+              <path d="M3 2.25L9.75 6L3 9.75V2.25Z"/>
+            </svg>
+            Voir la vidéo
+          </a>
+          <a class="pill-link" href="https://www.youtube.com/@FogMine" target="_blank" rel="noopener noreferrer">
+            Fog
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 8.5L8.5 3.5M4.5 3.5H8.5V7.5"/>
+            </svg>
+          </a>
+          <a class="pill-link" href="https://www.instagram.com/adam_onetake/" target="_blank" rel="noopener noreferrer">
+            Adam Onetake
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 8.5L8.5 3.5M4.5 3.5H8.5V7.5"/>
+            </svg>
+          </a>
+        </div>
+        <span class="zoom-hint">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.5"/>
+            <path d="M10.5 10.5L14 14M7 5V9M5 7H9"/>
+          </svg>
+          Cliquer sur une image pour l’agrandir
+        </span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sec-workflow">
+      <div class="section-head">
+        <h2 class="section-title" id="sec-workflow">Mise en place &amp; cadrage</h2>
+        <span class="tag">Workflow avec Fog</span>
+      </div>
+      <p class="section-lead">
+        On avait un workflow où je mettais en place les scènes (modélisation, matériaux, compositing) et Fog cadrait la caméra comme ça s’est passé pour la scène du trou-noir ou sur la forêt.
+      </p>
+
+      <div class="media-stack">
+        <div class="media-grid pair-blackhole">
+          <figure class="media-item">
+            <div class="media-frame">
+              <img class="zoomable" src="/images/trou-noir.webp" alt="Capture Blender du rendu du trou noir" width="1511" height="793" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Agrandir l’image : Capture Blender du rendu du trou noir">
+              <span class="zoom-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5V9M5 7H9"/>
+                </svg>
+              </span>
+            </div>
+            <figcaption class="media-caption">Trou noir — Rendu dans Blender</figcaption>
+          </figure>
+
+          <figure class="media-item">
+            <div class="media-frame">
+              <img class="zoomable" src="/images/trounoir2.webp" alt="Plan final du PC devant le trou noir" width="1310" height="735" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Agrandir l’image : Plan final du PC devant le trou noir">
+              <span class="zoom-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5V9M5 7H9"/>
+                </svg>
+              </span>
+            </div>
+            <figcaption class="media-caption">Trou noir — Plan final</figcaption>
+          </figure>
+        </div>
+
+        <figure class="media-item">
+          <div class="media-frame">
+            <img class="zoomable" src="/images/foret.webp" alt="Rendu de la forêt brumeuse avec le PC posé sur une table" width="1439" height="809" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Agrandir l’image : Rendu de la forêt brumeuse avec le PC posé sur une table">
+            <span class="zoom-badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5V9M5 7H9"/>
+              </svg>
+            </span>
+          </div>
+          <figcaption class="media-caption">La forêt</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sec-espace">
+      <div class="section-head">
+        <h2 class="section-title" id="sec-espace">Dans l’espace</h2>
+        <span class="tag">Réalisé par Fog</span>
+      </div>
+      <p class="section-lead">
+        Des fois on a changé, comme les scènes où le pc vole dans l’espace, c’est Fog qui les a faites en entier.
+      </p>
+
+      <figure class="media-item">
+        <div class="media-frame">
+          <img class="zoomable" src="/images/saturne.webp" alt="Le PC flottant devant les anneaux de Saturne" width="1915" height="914" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Agrandir l’image : Le PC flottant devant les anneaux de Saturne">
+          <span class="zoom-badge" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5V9M5 7H9"/>
+            </svg>
+          </span>
+        </div>
+        <figcaption class="media-caption">Saturne</figcaption>
+      </figure>
+    </section>
+
+    <section class="card" aria-labelledby="sec-pov">
+      <div class="section-head">
+        <h2 class="section-title" id="sec-pov">La scène POV</h2>
+        <span class="tag">Scène complète</span>
+      </div>
+      <p class="section-lead">
+        Et parfois j’ai dû faire toute la scène, comme sur le moment où on est sur la POV de quelqu’un qui marche avec le pc dans les mains.
+      </p>
+
+      <div class="media-grid pair-pov">
+        <figure class="media-item">
+          <div class="media-frame">
+            <img class="zoomable" src="/images/pov1.webp" alt="Plan POV du personnage marchant avec le PC portable dans les mains" width="1920" height="1080" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Agrandir l’image : Plan POV du personnage marchant avec le PC portable dans les mains">
+            <span class="zoom-badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5V9M5 7H9"/>
+              </svg>
+            </span>
+          </div>
+          <figcaption class="media-caption">Rendu final</figcaption>
+        </figure>
+
+        <figure class="media-item">
+          <div class="media-frame">
+            <img class="zoomable" src="/images/pov2rig.webp" alt="Capture Blender du rig des bras tenant le PC portable" width="1920" height="1009" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Agrandir l’image : Capture Blender du rig des bras tenant le PC portable">
+            <span class="zoom-badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5V9M5 7H9"/>
+              </svg>
+            </span>
+          </div>
+          <figcaption class="media-caption">Rig dans Blender</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sec-galerie">
+      <div class="section-head">
+        <h2 class="section-title" id="sec-galerie">Autres plans &amp; coulisses</h2>
+        <span class="tag">6 images</span>
+      </div>
+
+      <div class="media-stack">
+        <div class="media-grid pair-ladybug">
+          <figure class="media-item">
+            <div class="media-frame">
+              <img class="zoomable" src="/images/coccinnelle.webp" alt="Gros plan d’une coccinelle sur l’écran du PC" width="1208" height="678" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Agrandir l’image : Gros plan d’une coccinelle sur l’écran du PC">
+              <span class="zoom-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5V9M5 7H9"/>
+                </svg>
+              </span>
+            </div>
+            <figcaption class="media-caption">Coccinelle sur l’écran</figcaption>
+          </figure>
+
+          <figure class="media-item">
+            <div class="media-frame">
+              <img class="zoomable" src="/images/laptop.webp" alt="Viewport Blender de la scène du PC portable dans la forêt" width="1024" height="535" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Agrandir l’image : Viewport Blender de la scène du PC portable dans la forêt">
+              <span class="zoom-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5V9M5 7H9"/>
+                </svg>
+              </span>
+            </div>
+            <figcaption class="media-caption">Scène dans Blender</figcaption>
+          </figure>
+        </div>
+
+        <div class="media-grid">
+          <figure class="media-item">
+            <div class="media-frame">
+              <img class="zoomable" src="/images/fourmis2.webp" alt="Fourmis marchant sur la table devant le PC" width="1439" height="809" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Agrandir l’image : Fourmis marchant sur la table devant le PC">
+              <span class="zoom-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5V9M5 7H9"/>
+                </svg>
+              </span>
+            </div>
+            <figcaption class="media-caption">Fourmis sur la table</figcaption>
+          </figure>
+
+          <figure class="media-item">
+            <div class="media-frame">
+              <img class="zoomable" src="/images/2ecoccinnelle.webp" alt="Coccinelle en plein vol devant un ciel bleu" width="1209" height="680" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Agrandir l’image : Coccinelle en plein vol devant un ciel bleu">
+              <span class="zoom-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5V9M5 7H9"/>
+                </svg>
+              </span>
+            </div>
+            <figcaption class="media-caption">Envol de la coccinelle</figcaption>
+          </figure>
+        </div>
+
+        <div class="media-grid">
+          <figure class="media-item">
+            <div class="media-frame">
+              <img class="zoomable" src="/images/wide.webp" alt="Plan grand-angle au ras du clavier du PC" width="1203" height="677" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Agrandir l’image : Plan grand-angle au ras du clavier du PC">
+              <span class="zoom-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5V9M5 7H9"/>
+                </svg>
+              </span>
+            </div>
+            <figcaption class="media-caption">Plan ras du clavier</figcaption>
+          </figure>
+
+          <figure class="media-item">
+            <div class="media-frame">
+              <img class="zoomable" src="/images/vueduhaut.webp" alt="Vue aérienne de la table et du PC au milieu de la clairière" width="1522" height="857" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Agrandir l’image : Vue aérienne de la table et du PC au milieu de la clairière">
+              <span class="zoom-badge" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5V9M5 7H9"/>
+                </svg>
+              </span>
+            </div>
+            <figcaption class="media-caption">Vue du dessus</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="sec-desert">
+      <div class="section-head">
+        <h2 class="section-title" id="sec-desert">Le désert</h2>
+        <span class="tag tag-accent">Exclu · Abandonné</span>
+      </div>
+      <p class="section-lead">
+        De base on devait faire un désert mais on l’a abandonné en cours de prod. (du coup vous avez des exclus)
+      </p>
+
+      <div class="media-grid">
+        <figure class="media-item">
+          <div class="media-frame">
+            <img class="zoomable" src="/images/desert.webp" alt="Plan rapproché du PC dans le désert abandonné" width="1920" height="1080" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Agrandir l’image : Plan rapproché du PC dans le désert abandonné">
+            <span class="zoom-badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5V9M5 7H9"/>
+              </svg>
+            </span>
+          </div>
+          <figcaption class="media-caption">Plan rapproché</figcaption>
+        </figure>
+
+        <figure class="media-item">
+          <div class="media-frame">
+            <img class="zoomable" src="/images/desert2.webp" alt="Plan large du PC seul au milieu des dunes du désert" width="1920" height="1080" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Agrandir l’image : Plan large du PC seul au milieu des dunes du désert">
+            <span class="zoom-badge" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14M7 5V9M5 7H9"/>
+              </svg>
+            </span>
+          </div>
+          <figcaption class="media-caption">Plan large dans les dunes</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card outro-card" aria-label="Remerciements">
+      <p class="outro-quote">
+        C’était vraiment un super projet. J’ai adoré y participer. Merci à Fog, merci à tous ceux qui ont fait des retours avant qu’elle soit postée, merci à ceux qui ont regardé.
+      </p>
+
+      <div class="outro-actions">
+        <a class="pill-link" href="/index.html#Portfolio/Commissions">
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9.5 6H2.5M5.5 3L2.5 6L5.5 9"/>
+          </svg>
+          Commissions
+        </a>
+        <a class="pill-link pill-accent" href="https://youtu.be/ySebnw43OyE" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+            <path d="M3 2.25L9.75 6L3 9.75V2.25Z"/>
+          </svg>
+          Regarder la vidéo
+        </a>
+      </div>
+    </section>
+  </article>
+
+  <div class="standalone-lightbox" id="standalone-lightbox" role="dialog" aria-modal="true" aria-label="Aperçu de l’image" tabindex="-1" hidden>
+    <img src="" alt="">
+  </div>
+
+  <script>
+    if (window.self === window.top) {
+      const dialog = document.getElementById('standalone-lightbox');
+      const preview = dialog.querySelector('img');
+      let lastTrigger = null;
+
+      const open = (img) => {
+        lastTrigger = img;
+        preview.src = img.currentSrc || img.src;
+        preview.alt = img.alt || '';
+        dialog.hidden = false;
+        dialog.classList.add('open');
+        dialog.focus();
+      };
+
+      const close = () => {
+        if (!dialog.classList.contains('open')) return;
+        dialog.classList.remove('open');
+        dialog.hidden = true;
+        preview.removeAttribute('src');
+        preview.alt = '';
+        if (lastTrigger && lastTrigger.isConnected) lastTrigger.focus();
+        lastTrigger = null;
+      };
+
+      document.addEventListener('click', (e) => {
+        const img = e.target.closest && e.target.closest('img.zoomable');
+        if (img) open(img);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          close();
+          return;
+        }
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const img = e.target.closest && e.target.closest('img.zoomable');
+        if (!img) return;
+        e.preventDefault();
+        open(img);
+      });
+
+      dialog.addEventListener('click', close);
+    }
+  </script>
+</body>
+</html>

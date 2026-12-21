@@ -83,6 +83,7 @@ async function start() {
     headingEl,
     contentEl,
     pageMap: tree.pageMap,
+    lightbox,
     onTitleChange: setDocumentTitle,
   });
 
@@ -114,6 +115,15 @@ async function start() {
 
     if (tree.pageMap[name] === 'folder-html') {
       if (!subsite.load(name, `${name}/currentfolder.html`)) {
+        showNotFound();
+      }
+      return;
+    }
+
+    const htmlAlias = `${name}.html`;
+    if (!(name in tree.pageMap) && htmlAlias in tree.pageMap) {
+      tree.highlightCurrent(htmlAlias);
+      if (!subsite.load(htmlAlias)) {
         showNotFound();
       }
       return;
