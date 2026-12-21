@@ -2,7 +2,7 @@
 C'est un grand tableur qui répertorie plein de sites internet plus ou moins utiles et plus ou moins legit.
 Voici le lien pour y accéder : [The People's Design Library](https://docs.google.com/spreadsheets/d/1sFHNQKJ3H81nXiSPqslYurquBFJrU-X9qor14uXBueo/edit?usp=drivesdk)
 
-Une fois sur la page, vous devrez voir une page qui ressemble à ça :
+Une fois sur la page, vous devrez tomber sur quelque chose qui ressemble à ça :
 
 [table]
 header=THE PEOPLE'S DESIGN LIBRARY
