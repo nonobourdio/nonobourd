@@ -430,7 +430,7 @@ body::before {
   padding-left: 24px;
 }
 
-.mainpage-content a:hover {
+.mainpage-content a:not(.title-button):hover {
   background-color: var(--second);
   color: var(--on-second);
   border-radius: 3px;

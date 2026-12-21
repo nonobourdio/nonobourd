@@ -2,7 +2,7 @@
 [button]
 link=https://mega.nz/folder/AMBzSIwK#PFTghzZxYwBtwfwPrkqkBA
 content="Télécharger"
-color=#e6e2d6
+color=#000002
 [/button]
 
 Ils sont tous téléchargeables sur le lien Mega juste en haut, mais achetez les pour soutenir les devs s'ils vous sont utiles

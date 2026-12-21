@@ -102,36 +102,129 @@ hr {
   border-top: 1px solid var(--border);
 }
 
-/* The site's retro beveled button. */
+/* Flat pill button with cursor-origin radial hover fill. */
 .title-button {
-  display: inline-block;
+  --btn-x: 50%;
+  --btn-y: 50%;
+  --btn-size: 260%;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  isolation: isolate;
+  overflow: hidden;
   font-family: var(--font-heading);
   font-size: 16px;
   font-weight: 600;
+  line-height: 1.25;
   color: var(--on-second);
-  background-color: var(--second);
-  padding: 6px 16px;
+  background-color: var(--fg);
+  padding: 8px 16px 8px 18px;
   text-decoration: none;
-  border: 2px solid;
-  border-color: #fff7b8 #b5a646 #9c8f39 #d9ca5d;
+  border: 0;
   border-radius: 999px;
-  box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.45),
-    inset -1px -1px 0 rgba(0, 0, 2, 0.18);
   white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.title-button-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
 }
 
-.title-button:hover {
-  background-color: var(--second-hover);
+.title-button::before {
+  content: '';
+  position: absolute;
+  left: var(--btn-x);
+  top: var(--btn-y);
+  width: var(--btn-size);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background-color: var(--second);
+  transform: scale(0);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.title-button:hover,
+.title-button:focus-visible {
   color: var(--on-second);
   text-decoration: none;
 }
 
-.title-button:active {
-  border-color: #9c8f39 #fff7b8 #fff7b8 #9c8f39;
-  box-shadow:
-    inset 1px 1px 0 rgba(0, 0, 2, 0.22),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.4);
-  padding: 7px 15px 5px 17px;
+.title-button.is-hovered::before,
+.title-button:focus-visible::before,
+.title-button:not([data-radial-bound]):hover::before {
+  transform: scale(1);
+}
+
+.title-button.is-hovered .title-button-icon-arrow,
+.title-button:focus-visible .title-button-icon-arrow,
+.title-button:not([data-radial-bound]):hover .title-button-icon-arrow {
+  animation: title-button-arrow-drop 0.56s both;
+}
+
+.title-button.is-hovered .title-button-icon-tray,
+.title-button:focus-visible .title-button-icon-tray,
+.title-button:not([data-radial-bound]):hover .title-button-icon-tray {
+  animation: title-button-tray-catch 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes title-button-arrow-drop {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45);
+  }
+  36% {
+    opacity: 1;
+  }
+  44% {
+    transform: translateY(11px);
+    opacity: 0;
+    animation-timing-function: steps(1, end);
+  }
+  45% {
+    transform: translateY(-11px);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  54% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes title-button-tray-catch {
+  0%,
+  26% {
+    transform: translateY(0);
+  }
+  44% {
+    transform: translateY(1.2px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-button::before {
+    transition: none;
+  }
+
+  .title-button-icon-arrow,
+  .title-button-icon-tray {
+    animation: none !important;
+  }
 }

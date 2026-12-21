@@ -2,6 +2,7 @@
  * Standalone HTML subsite loader, ResizeObserver auto-sizing, and link bridge.
  */
 import { encodePath } from './tree.js';
+import { bindTitleButton } from './markdown.js';
 
 export function isSubsite(name) {
   return name.toLowerCase().endsWith('.html');
@@ -163,7 +164,19 @@ export function createSubsiteController({
     };
     observe();
 
-    doc.addEventListener('DOMContentLoaded', observe, { signal });
+    const bindButtons = () => {
+      doc.querySelectorAll('.title-button').forEach((btn) => bindTitleButton(btn, { signal }));
+    };
+    bindButtons();
+
+    doc.addEventListener(
+      'DOMContentLoaded',
+      () => {
+        observe();
+        bindButtons();
+      },
+      { signal }
+    );
     win.addEventListener('load', refit, { capture: true, signal });
     doc.addEventListener('click', (e) => onSubsiteClick(e, frame), { signal });
     if (lightbox) {

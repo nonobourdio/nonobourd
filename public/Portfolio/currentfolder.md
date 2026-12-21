@@ -1,4 +1,3 @@
-<!-- tree: open -->
 # Portfolio
 
 Salut, je m'appelle Noé, je suis 3D artist sur Blender, et j'utilise aussi plein d'autre logiciels qui peuvent êtres aussi intégrés à mon workflow comme Affinity, Cavalry, After Effects, DaVinci Resolve et plein d'autres.
