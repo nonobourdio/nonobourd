@@ -51,6 +51,7 @@ export function createSubsiteController({
   headingEl,
   contentEl,
   pageMap,
+  lightbox = null,
   onTitleChange,
 }) {
   const siteRoot = new URL('./', document.baseURI).pathname;
@@ -73,7 +74,15 @@ export function createSubsiteController({
       return;
     }
     const a = e.target.closest && e.target.closest('a[href]');
-    if (!a) return;
+    if (!a) {
+      if (lightbox) {
+        const img = e.target.closest && e.target.closest('img.zoomable');
+        if (img) {
+          lightbox.open(img.currentSrc || img.src, img.alt || '', img);
+        }
+      }
+      return;
+    }
 
     let url;
     try {
@@ -157,6 +166,19 @@ export function createSubsiteController({
     doc.addEventListener('DOMContentLoaded', observe, { signal });
     win.addEventListener('load', refit, { capture: true, signal });
     doc.addEventListener('click', (e) => onSubsiteClick(e, frame), { signal });
+    if (lightbox) {
+      doc.addEventListener(
+        'keydown',
+        (e) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          const img = e.target.closest && e.target.closest('img.zoomable');
+          if (!img || img.closest('a[href]')) return;
+          e.preventDefault();
+          lightbox.open(img.currentSrc || img.src, img.alt || '', img);
+        },
+        { signal }
+      );
+    }
     if (doc.fonts) {
       doc.fonts.ready.then(() => {
         if (!signal.aborted) refit();
