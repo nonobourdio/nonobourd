@@ -7,6 +7,17 @@
     "name": "Portfolio",
     "children": [
       {
+        "name": "Commissions",
+        "children": [
+          {
+            "name": "Qor",
+            "path": "Portfolio/Commissions/Qor"
+          }
+        ],
+        "path": "Portfolio/Commissions",
+        "html": true
+      },
+      {
         "name": "Perso",
         "children": [
           {
@@ -48,20 +59,7 @@
             ]
           }
         ],
-        "path": "Portfolio/Perso",
-        "open": true
-      },
-      {
-        "name": "Commissions",
-        "children": [
-          {
-            "name": "Qor",
-            "path": "Portfolio/Commissions/Qor"
-          }
-        ],
-        "path": "Portfolio/Commissions",
-        "html": true,
-        "open": true
+        "path": "Portfolio/Perso"
       }
     ],
     "path": "Portfolio",

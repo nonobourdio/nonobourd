@@ -236,7 +236,11 @@ export function renderMarkdownPage(
       video.src = a.href;
       video.controls = true;
       video.className = 'site-player';
+      const next = a.nextSibling;
       a.replaceWith(video);
+      if (next && next.nodeName === 'BR') {
+        next.remove();
+      }
       return;
     }
 

@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="fr">
-<!-- tree: open -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -79,7 +78,7 @@
 
     /* Page content */
     .intro {
-      margin: 0 0 20px;
+      margin: 0 0 18px;
       color: var(--fg);
     }
 
@@ -89,12 +88,12 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .client-card {
       display: grid;
-      grid-template-columns: 64px minmax(0, 1fr);
+      grid-template-columns: 60px minmax(0, 1fr);
       grid-template-areas:
         'avatar head'
         'avatar quote';
@@ -102,10 +101,9 @@
       row-gap: 12px;
       align-items: start;
       padding: 16px 18px;
-      background-color: var(--bg-stripe);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      background-color: #2c2b29;
+      border: 0;
+      border-radius: 12px;
     }
 
     .client-card.is-compact {
@@ -113,19 +111,14 @@
       align-items: center;
     }
 
-    .client-card:hover {
-      background-color: var(--bg-hover);
-      border-color: var(--border);
-    }
-
     .client-avatar {
       grid-area: avatar;
       display: block;
-      width: 64px;
-      height: 64px;
-      border-radius: 14px;
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
       object-fit: cover;
-      border: 2px solid var(--frame-border);
+      border: 0;
       background-color: var(--frame-border);
     }
 
@@ -143,15 +136,15 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
     }
 
     .client-name {
       margin: 0;
       font-family: var(--font-heading);
       font-size: 18px;
-      font-weight: 600;
-      line-height: 1.25;
+      font-weight: 700;
+      line-height: 1.2;
       color: var(--fg);
     }
 
@@ -172,37 +165,34 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       background-color: var(--fg);
       color: var(--on-second);
-      border: 1px solid transparent;
+      border: 0;
       font-family: var(--font-heading);
       font-size: 13.5px;
-      font-weight: 500;
-      line-height: 1.25;
+      font-weight: 600;
+      line-height: 1.2;
       text-decoration: none;
       white-space: nowrap;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: background-color 0.15s ease;
     }
 
     .pill-link:hover {
       background-color: var(--second);
       color: var(--on-second);
-      border-color: var(--second);
       text-decoration: none;
     }
 
-    .pill-link.pill-ghost {
-      background-color: transparent;
-      color: var(--fg);
-      border-color: var(--border);
-    }
-
-    .pill-link.pill-ghost:hover {
+    .pill-link.pill-accent {
       background-color: var(--second);
       color: var(--on-second);
-      border-color: var(--second);
+    }
+
+    .pill-link.pill-accent:hover {
+      background-color: var(--second-hover);
+      color: var(--on-second);
     }
 
     .pill-link svg {
@@ -214,8 +204,8 @@
     .client-quote {
       grid-area: quote;
       margin: 0;
-      padding: 2px 0 2px 14px;
-      border-left: 2px solid var(--second);
+      padding: 1px 0 1px 14px;
+      border-left: 3px solid var(--second);
       color: var(--fg);
       font-size: 17px;
       line-height: 1.5;
@@ -223,7 +213,7 @@
 
     @media (max-width: 560px) {
       .client-card {
-        grid-template-columns: 52px minmax(0, 1fr);
+        grid-template-columns: 48px minmax(0, 1fr);
         grid-template-areas:
           'avatar head'
           'quote quote';
@@ -233,9 +223,9 @@
       }
 
       .client-avatar {
-        width: 52px;
-        height: 52px;
-        border-radius: 12px;
+        width: 48px;
+        height: 48px;
+        border-radius: 6px;
       }
 
       .client-head {
@@ -244,7 +234,6 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .client-card,
       .pill-link {
         transition: none;
       }
@@ -261,7 +250,7 @@
 
   <ul class="clients">
     <li class="client-card">
-      <img class="client-avatar" src="/images/pdp/squiduu.jpg" alt="Photo de profil de SQUIDUU" width="64" height="64" loading="lazy" decoding="async">
+      <img class="client-avatar" src="/images/pdp/squiduu.jpg" alt="Photo de profil de SQUIDUU" width="60" height="60" loading="lazy" decoding="async">
       <div class="client-head">
         <div class="client-identity">
           <h2 class="client-name">SQUIDUU</h2>
@@ -282,14 +271,14 @@
     </li>
 
     <li class="client-card is-compact">
-      <img class="client-avatar" src="/images/pdp/fogmine.jpg" alt="Photo de profil de Fogmine" width="64" height="64" loading="lazy" decoding="async">
+      <img class="client-avatar" src="/images/pdp/fogmine.jpg" alt="Photo de profil de Fogmine" width="60" height="60" loading="lazy" decoding="async">
       <div class="client-head">
         <div class="client-identity">
           <h2 class="client-name">Fogmine</h2>
           <span class="client-role">YouTubeur</span>
         </div>
         <div class="client-links">
-          <a class="pill-link pill-ghost" href="/index.html#Portfolio/Commissions/Qor">
+          <a class="pill-link pill-accent" href="/index.html#Portfolio/Commissions/Qor">
             Projet Qor
             <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2.5 6H9.5M6.5 3L9.5 6L6.5 9"/>
@@ -306,7 +295,7 @@
     </li>
 
     <li class="client-card">
-      <img class="client-avatar" src="/images/pdp/alius.webp" alt="Photo de profil d’Académie Alius" width="64" height="64" loading="lazy" decoding="async">
+      <img class="client-avatar" src="/images/pdp/alius.webp" alt="Photo de profil d’Académie Alius" width="60" height="60" loading="lazy" decoding="async">
       <div class="client-head">
         <div class="client-identity">
           <h2 class="client-name">Académie Alius</h2>
@@ -319,7 +308,7 @@
     </li>
 
     <li class="client-card">
-      <img class="client-avatar" src="/images/pdp/cultureadventure.jpg" alt="Photo de profil de Culture Adventure" width="64" height="64" loading="lazy" decoding="async">
+      <img class="client-avatar" src="/images/pdp/cultureadventure.jpg" alt="Photo de profil de Culture Adventure" width="60" height="60" loading="lazy" decoding="async">
       <div class="client-head">
         <div class="client-identity">
           <h2 class="client-name">Culture Adventure</h2>
