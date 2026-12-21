@@ -59,7 +59,6 @@ body::before {
 }
 
 .profile-pic {
-  border: 2px solid var(--frame-border);
   border-radius: var(--corner-radius);
   overflow: hidden;
   background-color: var(--bg);
@@ -87,7 +86,6 @@ body::before {
   --tree-morph-shift: 6px;
 
   position: relative;
-  border: 2px solid var(--frame-border);
   border-radius: var(--corner-radius);
   background-color: var(--bg);
   margin-top: 8px;
@@ -352,7 +350,6 @@ body::before {
 }
 
 .mainpage {
-  border: 2px solid var(--frame-border);
   border-radius: var(--corner-radius);
   background-color: var(--mainframe-bg);
   color: var(--fg);
