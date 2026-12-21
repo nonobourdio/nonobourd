@@ -1,7 +1,7 @@
 # Home
 Bienvenue sur mon site ! Il se navigue avec l'arborescence à gauche de l'écran. Le site est divisé en deux catégories :
-- Portfolio : pour les gens qui veulent voir ce que je produit
-- Ressources : un ensemble de ressources utiles, la large majorité est destiné à ceux qui créent
+- Portfolio : pour ceux qui s'intéressent à ce que je produis
+- Ressources : un ensemble de ressources utiles, la large majorité est destinée à ceux qui créent
 
 ---
 
@@ -12,6 +12,3 @@ Bienvenue sur mon site ! Il se navigue avec l'arborescence à gauche de l'écran
 ## Links :
 
 [![instagram](https://skillicons.dev/icons?i=instagram)](https://instagram.com/nonobourdio/)  [![discord](https://skillicons.dev/icons?i=discord)](https://discord.com/users/1121043910546952273) [![mastodon](https://skillicons.dev/icons?i=mastodon)](https://mastodon.social/@nonobourdio) [![github](https://skillicons.dev/icons?i=github)](https://github.com/nonobourdio)
-
-
-
