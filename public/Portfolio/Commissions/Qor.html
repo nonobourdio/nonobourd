@@ -98,23 +98,104 @@
       gap: 14px;
     }
 
-    .video-banner {
-      display: block;
+    .video-card {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+      padding: 10px 16px 10px 10px;
+      background-color: var(--frame-border);
       border-radius: 10px;
-      overflow: hidden;
+      color: var(--fg);
       text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .video-card:hover {
+      background-color: #201f1d;
+      color: var(--fg);
+      text-decoration: none;
+    }
+
+    .video-thumb {
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #181715;
+    }
+
+    .video-thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       transition: opacity 0.15s ease;
     }
 
-    .video-banner:hover {
-      opacity: 0.92;
-      text-decoration: none;
+    .video-card:hover .video-thumb img {
+      opacity: 0.9;
     }
 
-    .video-banner img {
+    .video-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .video-channel {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fg-muted);
+    }
+
+    .video-avatar {
       display: block;
-      width: 100%;
-      height: auto;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      object-fit: cover;
+      background-color: var(--bg);
+    }
+
+    .video-title {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--fg);
+    }
+
+    .video-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background-color: #2c2b29;
+      color: var(--second);
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .video-cta svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    .video-card:hover .video-cta {
+      background-color: var(--second);
+      color: var(--on-second);
     }
 
     .hero-text {
@@ -129,34 +210,11 @@
       text-decoration: none;
     }
 
-    .hero-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px 14px;
-      flex-wrap: wrap;
-    }
-
     .actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-    }
-
-    .zoom-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-heading);
-      font-size: 13px;
-      color: var(--fg-muted);
-    }
-
-    .zoom-hint svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
     }
 
     /* Pill links (matching Commissions page) */
@@ -385,20 +443,28 @@
         padding: 14px 14px 16px;
       }
 
+      .video-card {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 10px 10px 14px;
+      }
+
+      .video-title {
+        font-size: 18px;
+      }
+
       .media-grid,
       .media-grid.pair-blackhole,
       .media-grid.pair-pov,
       .media-grid.pair-ladybug {
         grid-template-columns: 1fr;
       }
-
-      .zoom-hint {
-        display: none;
-      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .video-banner,
+      .video-card,
+      .video-thumb img,
+      .video-cta,
       .pill-link,
       .media-frame img.zoomable,
       .zoom-badge {
@@ -415,8 +481,23 @@
 
   <article class="page-stack">
     <section class="card hero-card" aria-label="Présentation du projet">
-      <a class="video-banner" href="https://youtu.be/ySebnw43OyE" target="_blank" rel="noopener noreferrer" aria-label="Regarder la vidéo « La fin de ce jeu nous tuera tous » sur YouTube">
-        <img src="/images/miniature.webp" alt="Miniature de la vidéo « La fin de ce jeu nous tuera tous » de Fog" width="896" height="225" decoding="async" fetchpriority="high">
+      <a class="video-card" href="https://youtu.be/ySebnw43OyE" target="_blank" rel="noopener noreferrer" aria-label="Regarder la vidéo « La fin de ce jeu nous tuera tous » de Fog sur YouTube">
+        <div class="video-thumb">
+          <img src="/images/miniature.webp" alt="Miniature de la vidéo « La fin de ce jeu nous tuera tous » de Fog" width="1280" height="720" decoding="async" fetchpriority="high">
+        </div>
+        <div class="video-meta">
+          <span class="video-channel">
+            <img class="video-avatar" src="/images/pdp/fogmine.jpg" alt="" width="26" height="26" decoding="async">
+            Fog
+          </span>
+          <span class="video-title">La fin de ce jeu nous tuera tous</span>
+          <span class="video-cta">
+            Regarder la vidéo
+            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 8.5L8.5 3.5M4.5 3.5H8.5V7.5"/>
+            </svg>
+          </span>
+        </div>
       </a>
 
       <p class="hero-text">
@@ -426,34 +507,19 @@
         (sauf l’iceberg qui a été fait par <a href="https://www.instagram.com/adam_onetake/" target="_blank" rel="noopener noreferrer">Adam Onetake</a>).
       </p>
 
-      <div class="hero-bar">
-        <div class="actions">
-          <a class="pill-link pill-accent" href="https://youtu.be/ySebnw43OyE" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-              <path d="M3 2.25L9.75 6L3 9.75V2.25Z"/>
-            </svg>
-            Voir la vidéo
-          </a>
-          <a class="pill-link" href="https://www.youtube.com/@FogMine" target="_blank" rel="noopener noreferrer">
-            Fog
-            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3.5 8.5L8.5 3.5M4.5 3.5H8.5V7.5"/>
-            </svg>
-          </a>
-          <a class="pill-link" href="https://www.instagram.com/adam_onetake/" target="_blank" rel="noopener noreferrer">
-            Adam Onetake
-            <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3.5 8.5L8.5 3.5M4.5 3.5H8.5V7.5"/>
-            </svg>
-          </a>
-        </div>
-        <span class="zoom-hint">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="7" cy="7" r="4.5"/>
-            <path d="M10.5 10.5L14 14M7 5V9M5 7H9"/>
+      <div class="actions">
+        <a class="pill-link" href="https://www.youtube.com/@FogMine" target="_blank" rel="noopener noreferrer">
+          Fog
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.5 8.5L8.5 3.5M4.5 3.5H8.5V7.5"/>
           </svg>
-          Cliquer sur une image pour l’agrandir
-        </span>
+        </a>
+        <a class="pill-link" href="https://www.instagram.com/adam_onetake/" target="_blank" rel="noopener noreferrer">
+          Adam Onetake
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3.5 8.5L8.5 3.5M4.5 3.5H8.5V7.5"/>
+          </svg>
+        </a>
       </div>
     </section>
 
