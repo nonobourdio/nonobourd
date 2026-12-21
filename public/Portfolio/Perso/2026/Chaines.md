@@ -2,7 +2,7 @@
 [button]
 link=https://nonobourdio.gumroad.com/l/chaines
 content="Project files"
-color=#e6e2d6
+color=#000002
 [/button]
 
 [gallery]

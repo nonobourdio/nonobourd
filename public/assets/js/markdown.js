@@ -25,7 +25,7 @@ function sanitizeColor(value) {
   if (/^#[0-9a-f]{3,8}$/i.test(trimmed) || /^[a-z]+$/i.test(trimmed)) {
     return trimmed;
   }
-  return '#e6e2d6';
+  return '#000002';
 }
 
 function preprocessShortcodes(md) {
@@ -73,7 +73,7 @@ function preprocessShortcodes(md) {
     const label = contentMatch ? contentMatch[1].trim() : '';
 
     const colorMatch = content.match(/color\s*=\s*(.+)$/im);
-    const color = sanitizeColor(colorMatch ? colorMatch[1] : '#e6e2d6');
+    const color = sanitizeColor(colorMatch ? colorMatch[1] : '#000002');
 
     return `<a class="title-button" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" style="color:${color}">${escapeHtml(label)}</a>`;
   });
