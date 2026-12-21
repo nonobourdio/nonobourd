@@ -430,10 +430,15 @@ body::before {
   padding-left: 24px;
 }
 
-.mainpage-content a:not(.title-button):hover {
+.mainpage-content a:not(.title-button):not(:has(> img:only-child)):hover {
   background-color: var(--second);
   color: var(--on-second);
   border-radius: 3px;
+}
+
+.mainpage-content a:has(> img:only-child),
+.mainpage-content a:has(> img:only-child):hover {
+  text-decoration: none;
 }
 
 .mainpage-content img.zoomable {

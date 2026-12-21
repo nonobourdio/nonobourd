@@ -1,7 +1,7 @@
 # Home
 Bienvenue sur mon site ! Il se navigue avec l'arborescence à gauche de l'écran. Le site est divisé en deux catégories :
-- Portfolio : pour ceux qui s'intéressent à ce que je produis
-- Ressources : un ensemble de ressources utiles, la large majorité est destinée à ceux qui créent
+- **Portfolio** : pour ceux qui s'intéressent à ce que je produis
+- **Ressources** : un ensemble de ressources utiles, la large majorité est destinée à ceux qui créent
 
 ---
 
