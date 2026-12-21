@@ -7,20 +7,25 @@
     "name": "Portfolio",
     "children": [
       {
-        "name": "Commissions",
-        "children": [
-          {
-            "name": "Qor",
-            "path": "Portfolio/Commissions/Qor"
-          }
-        ],
-        "path": "Portfolio/Commissions",
-        "html": true,
-        "open": true
-      },
-      {
         "name": "Perso",
         "children": [
+          {
+            "name": "2026",
+            "children": [
+              {
+                "name": "Chaines",
+                "path": "Portfolio/Perso/2026/Chaines"
+              },
+              {
+                "name": "Magazine Porsche",
+                "path": "Portfolio/Perso/2026/Magazine Porsche"
+              },
+              {
+                "name": "BioxelNodes",
+                "path": "Portfolio/Perso/2026/BioxelNodes"
+              }
+            ]
+          },
           {
             "name": "2025",
             "children": [
@@ -41,30 +46,113 @@
                 "path": "Portfolio/Perso/2025/Granny's House"
               }
             ]
-          },
-          {
-            "name": "2026",
-            "children": [
-              {
-                "name": "Magazine Porsche",
-                "path": "Portfolio/Perso/2026/Magazine Porsche"
-              },
-              {
-                "name": "Chaines",
-                "path": "Portfolio/Perso/2026/Chaines"
-              },
-              {
-                "name": "BioxelNodes",
-                "path": "Portfolio/Perso/2026/BioxelNodes"
-              }
-            ]
           }
         ],
         "path": "Portfolio/Perso",
+        "open": true
+      },
+      {
+        "name": "Commissions",
+        "children": [
+          {
+            "name": "Qor",
+            "path": "Portfolio/Commissions/Qor"
+          }
+        ],
+        "path": "Portfolio/Commissions",
+        "html": true,
         "open": true
       }
     ],
     "path": "Portfolio",
     "open": true
+  },
+  {
+    "name": "Ressources",
+    "children": [
+      {
+        "name": "3D",
+        "children": [
+          {
+            "name": "Addons Blender",
+            "children": [
+              {
+                "name": "Mes Addons",
+                "path": "Ressources/3D/Addons Blender/Mes Addons"
+              },
+              {
+                "name": "Sites",
+                "path": "Ressources/3D/Addons Blender/Sites"
+              }
+            ]
+          },
+          {
+            "name": "Blender Cheatsheet",
+            "path": "Ressources/3D/Blender Cheatsheet"
+          },
+          {
+            "name": "Matériaux",
+            "path": "Ressources/3D/Matériaux"
+          },
+          {
+            "name": "Modèles 3D",
+            "path": "Ressources/3D/Modèles 3D"
+          },
+          {
+            "name": "Node groups",
+            "children": [
+              {
+                "name": "Compositing",
+                "path": "Ressources/3D/Node groups/Compositing"
+              },
+              {
+                "name": "Geometry Nodes",
+                "path": "Ressources/3D/Node groups/Geometry Nodes"
+              },
+              {
+                "name": "Shaders",
+                "path": "Ressources/3D/Node groups/Shaders"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Design",
+        "children": [
+          {
+            "name": "Textures",
+            "path": "Ressources/Design/Textures"
+          },
+          {
+            "name": "The People's Design Library",
+            "path": "Ressources/Design/The People's Design Library"
+          }
+        ]
+      },
+      {
+        "name": "Internet",
+        "children": [
+          {
+            "name": "FMHY",
+            "path": "Ressources/Internet/FMHY"
+          },
+          {
+            "name": "Userscripts",
+            "path": "Ressources/Internet/Userscripts"
+          }
+        ]
+      },
+      {
+        "name": "Montage",
+        "children": [
+          {
+            "name": "SFX",
+            "path": "Ressources/Montage/SFX"
+          }
+        ]
+      }
+    ],
+    "path": "Ressources"
   }
 ]
