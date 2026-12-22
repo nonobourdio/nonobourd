@@ -19,6 +19,10 @@ body::before {
   inset: 0;
   z-index: -2;
   background-color: var(--page-bg);
+  background-image: url('../../media/bg-wireframe.svg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
   pointer-events: none;
 }
 
